@@ -1,6 +1,12 @@
 {
   "witch__Infernalist": [
     {
+      "name": "Arc/Comet Manastacker",
+      "skill": "Arc",
+      "link1": "https://mobalytics.gg/poe-2/builds/exemple-infernalist",
+      "link2": "https://maxroll.gg/poe2/planner/exemple-infernalist"
+    }
+        {
       "name": "Exemple Infernalist Build",
       "skill": "Fireball",
       "link1": "https://mobalytics.gg/poe-2/builds/exemple-infernalist",
