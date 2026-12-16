@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Neutral landing default */
+      --theme-accent: #9b958b;
+      --theme-bright: #d8d2c7;
+      --theme-glow: rgba(155, 149, 139, 0.08);
+      --theme-tint: rgba(120, 114, 105, 0.06);
+      --theme-border: #38342e;
+
+      --bg-abyss: #050505;
+      --bg-panel: #0e0d0c;
+      --bg-panel-elevated: #141210;
+      --bg-input: #070606;
+      --border-iron: #23201d;
+      --text-primary: #e6dfd3;
+      --text-secondary: #9a9184;
+      --text-muted: #665f55;
+    }
+
+    /* Fallback per-ascendancy color palettes when no custom image is imported */
+    body[data-active-asc="warrior__Titan"] {
+      --theme-accent: #c86d3b;
+      --theme-bright: #f5b892;
+      --theme-glow: rgba(200, 109, 59, 0.16);
+      --theme-tint: rgba(200, 109, 59, 0.09);
+      --theme-border: #6e3c20;
+    }
+    body[data-active-asc="warrior__Warbringer"] {
+      --theme-accent: #b83b2e;
+      --theme-bright: #f08d82;
+      --theme-glow: rgba(184, 59, 46, 0.16);
+      --theme-tint: rgba(184, 59, 46, 0.09);
+      --theme-border: #662019;
+    }
+    body[data-active-asc="warrior__Smith of Kitava"] {
+      --theme-accent: #d94e28;
+      --theme-bright: #ff9d80;
+      --theme-glow: rgba(217, 78, 40, 0.17);
+      --theme-tint: rgba(217, 78, 40, 0.09);
+      --theme-border: #782b16;
+    }
+
+    body[data-active-asc="monk__Invoker"] {
+      --theme-accent: #4aa3d8;
+      --theme-bright: #9fd5f5;
+      --theme-glow: rgba(74, 163, 216, 0.16);
+      --theme-tint: rgba(74, 163, 216, 0.09);
+      --theme-border: #285978;
+    }
+    body[data-active-asc="monk__Acolyte of Chayula"] {
+      --theme-accent: #c84b9c;
+      --theme-bright: #f59ed6;
+      --theme-glow: rgba(200, 75, 156, 0.17);
+      --theme-tint: rgba(200, 75, 156, 0.09);
+      --theme-border: #6e2956;
+    }
+    body[data-active-asc="monk__Martial Artist"] {
+      --theme-accent: #d49b35;
+      --theme-bright: #f7d388;
+      --theme-glow: rgba(212, 155, 53, 0.15);
+      --theme-tint: rgba(212, 155, 53, 0.08);
+      --theme-border: #73531b;
+    }
+
+    body[data-active-asc="ranger__Deadeye"] {
+      --theme-accent: #38a868;
+      --theme-bright: #8ce3b0;
+      --theme-glow: rgba(56, 168, 104, 0.16);
+      --theme-tint: rgba(56, 168, 104, 0.09);
+      --theme-border: #1e5c39;
+    }
+    body[data-active-asc="ranger__Pathfinder"] {
+      --theme-accent: #6da838;
+      --theme-bright: #b7e38d;
+      --theme-glow: rgba(109, 168, 56, 0.16);
+      --theme-tint: rgba(109, 168, 56, 0.09);
+      --theme-border: #3c5c1e;
+    }
+
+    body[data-active-asc="huntress__Amazon"] {
+      --theme-accent: #2ea88c;
+      --theme-bright: #84e3cd;
+      --theme-glow: rgba(46, 168, 140, 0.16);
+      --theme-tint: rgba(46, 168, 140, 0.09);
+      --theme-border: #195e4e;
+    }
+    body[data-active-asc="huntress__Spirit Walker"] {
+      --theme-accent: #489c8a;
+      --theme-bright: #9dd9cc;
+      --theme-glow: rgba(72, 156, 138, 0.15);
+      --theme-tint: rgba(72, 156, 138, 0.08);
+      --theme-border: #27574d;
+    }
+    body[data-active-asc="huntress__Ritualist"] {
+      --theme-accent: #a83c52;
+      --theme-bright: #e88e9f;
+      --theme-glow: rgba(168, 60, 82, 0.16);
+      --theme-tint: rgba(168, 60, 82, 0.09);
+      --theme-border: #5e212e;
+    }
+
+    body[data-active-asc="mercenary__Tactician"] {
+      --theme-accent: #b88246;
+      --theme-bright: #ebbf8d;
+      --theme-glow: rgba(184, 130, 70, 0.15);
+      --theme-tint: rgba(184, 130, 70, 0.08);
+      --theme-border: #664827;
+    }
+    body[data-active-asc="mercenary__Witchhunter"] {
+      --theme-accent: #9e4b3c;
+      --theme-bright: #db9284;
+      --theme-glow: rgba(158, 75, 60, 0.16);
+      --theme-tint: rgba(158, 75, 60, 0.09);
+      --theme-border: #572921;
+    }
+    body[data-active-asc="mercenary__Gemling Legionnaire"] {
+      --theme-accent: #c98b32;
+      --theme-bright: #f5c884;
+      --theme-glow: rgba(201, 139, 50, 0.16);
+      --theme-tint: rgba(201, 139, 50, 0.09);
+      --theme-border: #704d1c;
+    }
+
+    body[data-active-asc="witch__Infernalist"] {
+      --theme-accent: #d95b26;
+      --theme-bright: #ffa37d;
+      --theme-glow: rgba(217, 91, 38, 0.17);
+      --theme-tint: rgba(217, 91, 38, 0.09);
+      --theme-border: #783215;
+    }
+    body[data-active-asc="witch__Blood Mage"] {
+      --theme-accent: #a82838;
+      --theme-bright: #eb7c8a;
+      --theme-glow: rgba(168, 40, 56, 0.17);
+      --theme-tint: rgba(168, 40, 56, 0.09);
+      --theme-border: #5e161f;
+    }
+    body[data-active-asc="witch__Lich"] {
+      --theme-accent: #7c4dff;
+      --theme-bright: #bea6ff;
+      --theme-glow: rgba(124, 77, 255, 0.17);
+      --theme-tint: rgba(124, 77, 255, 0.09);
+      --theme-border: #442a8c;
+    }
+    body[data-active-asc="witch__Abyssal Lich"] {
+      --theme-accent: #5e38b8;
+      --theme-bright: #a689ed;
+      --theme-glow: rgba(94, 56, 184, 0.17);
+      --theme-tint: rgba(94, 56, 184, 0.09);
+      --theme-border: #341f66;
+    }
+
+    body[data-active-asc="sorceress__Stormweaver"] {
+      --theme-accent: #3b8ef3;
+      --theme-bright: #96c5ff;
+      --theme-glow: rgba(59, 142, 243, 0.16);
+      --theme-tint: rgba(59, 142, 243, 0.09);
+      --theme-border: #1f4d87;
+    }
+    body[data-active-asc="sorceress__Chronomancer"] {
+      --theme-accent: #4da6c9;
+      --theme-bright: #a1d9ed;
+      --theme-glow: rgba(77, 166, 201, 0.16);
+      --theme-tint: rgba(77, 166, 201, 0.09);
+      --theme-border: #2a5c70;
+    }
+    body[data-active-asc="sorceress__Disciple of Varashta"] {
+      --theme-accent: #c99b3b;
+      --theme-bright: #f7d68d;
+      --theme-glow: rgba(201, 155, 59, 0.16);
+      --theme-tint: rgba(201, 155, 59, 0.09);
+      --theme-border: #705621;
+    }
+
+    body[data-active-asc="druid__Oracle"] {
+      --theme-accent: #7ca832;
+      --theme-bright: #c5e884;
+      --theme-glow: rgba(124, 168, 50, 0.15);
+      --theme-tint: rgba(124, 168, 50, 0.08);
+      --theme-border: #425c1a;
+    }
+    body[data-active-asc="druid__Shaman"] {
+      --theme-accent: #4c8c58;
+      --theme-bright: #9fd1a8;
+      --theme-glow: rgba(76, 140, 88, 0.15);
+      --theme-tint: rgba(76, 140, 88, 0.08);
+      --theme-border: #2a4d30;
+    }
+
+    body[data-active-asc="shadow__Infiltrator"] {
+      --theme-accent: #5268a8;
+      --theme-bright: #9db0e8;
+      --theme-glow: rgba(82, 104, 168, 0.16);
+      --theme-tint: rgba(82, 104, 168, 0.09);
+      --theme-border: #2d395c;
+    }
+    body[data-active-asc="shadow__Assassin"] {
+      --theme-accent: #7a4999;
+      --theme-bright: #c498e0;
+      --theme-glow: rgba(122, 73, 153, 0.16);
+      --theme-tint: rgba(122, 73, 153, 0.09);
+      --theme-border: #432854;
+    }
+
+    body[data-active-asc="duelist__Master at Arms"] {
+      --theme-accent: #d48938;
+      --theme-bright: #fad096;
+      --theme-glow: rgba(212, 137, 56, 0.16);
+      --theme-tint: rgba(212, 137, 56, 0.09);
+      --theme-border: #754a1c;
+    }
+    body[data-active-asc="duelist__Knight"] {
+      --theme-accent: #b89448;
+      --theme-bright: #f2da9b;
+      --theme-glow: rgba(184, 148, 72, 0.16);
+      --theme-tint: rgba(184, 148, 72, 0.09);
+      --theme-border: #665124;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      background-color: var(--bg-abyss);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, var(--theme-glow), transparent 62%),
+        radial-gradient(circle at 12% 35%, var(--theme-tint), transparent 45%),
+        radial-gradient(circle at 88% 70%, var(--theme-tint), transparent 45%),
+        linear-gradient(180deg, #070606 0%, #040404 100%);
+      color: var(--text-primary);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: color 0.2s ease;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .hero {
+      border-bottom: 1px solid var(--theme-border);
+      background: linear-gradient(180deg, rgba(16, 14, 12, 0.98), rgba(6, 5, 5, 0.99));
+      padding: 2.35rem 1.5rem 1.8rem;
+      text-align: center;
+      transition: border-color 0.25s ease;
+    }
+
+    .hero::after {
+      content: "";
+      display: block;
+      width: min(580px, 85%);
+      height: 1px;
+      margin: 1.4rem auto 0;
+      background: linear-gradient(90deg, transparent, var(--theme-accent), transparent);
+      transition: background 0.25s ease;
+    }
+
+    .eyebrow {
+      font-family: "Cinzel", serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--theme-accent);
+      margin-bottom: 0.45rem;
+      transition: color 0.25s ease;
+    }
+
+    h1 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(1.75rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--theme-bright);
+      text-shadow: 0 2px 24px var(--theme-glow);
+      transition: color 0.25s ease, text-shadow 0.25s ease;
+    }
+
+    .hero-subtitle {
+      max-width: 820px;
+      margin: 0.75rem auto 0;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 6, 6, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--theme-border);
+      padding: 0.7rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: border-color 0.25s ease;
+    }
+
+    body.visitor-export .toolbar {
+      display: none !important;
+    }
+
+    body.visitor-mode .editor-only-control {
+      display: none !important;
+    }
+
+    .asc-picker-select {
+      background: var(--bg-panel);
+      color: var(--theme-bright);
+      border: 1px solid var(--theme-border);
+      border-radius: 3px;
+      padding: 0.42rem 0.7rem;
+      font-family: "Cinzel", serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .asc-picker-select:focus {
+      outline: none;
+      border-color: var(--theme-accent);
+    }
+
+    .btn-neutral,
+    .btn-mode,
+    .btn-reset,
+    .btn-export {
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      border: 1px solid var(--border-iron);
+      border-radius: 3px;
+      padding: 0.42rem 0.76rem;
+      font-family: "Cinzel", serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-neutral:hover,
+    .btn-mode:hover,
+    .btn-reset:hover,
+    .btn-export:hover {
+      border-color: var(--theme-accent);
+      color: var(--theme-bright);
+    }
+
+    .btn-export {
+      border-color: rgba(155, 149, 139, 0.32);
+      color: var(--theme-bright);
+    }
+
+    .btn-mode.active {
+      border-color: var(--theme-accent);
+      color: var(--theme-bright);
+      background: var(--bg-panel-elevated);
+      box-shadow: 0 0 14px var(--theme-glow);
+    }
+
+    .page-shell {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .asc-sidebar {
+      position: sticky;
+      top: 4.5rem;
+      width: 168px;
+      flex: 0 0 168px;
+      max-height: calc(100vh - 5.5rem);
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: 0.1rem 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    body.visitor-export .asc-sidebar {
+      top: 1.75rem;
+      max-height: calc(100vh - 3rem);
+    }
+
+    .asc-sidebar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .asc-sidebar-group {
+      margin-bottom: 0.85rem;
+    }
+
+    .asc-sidebar-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .asc-sidebar-class {
+      font-family: "Cinzel", serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-left: 0.55rem;
+      margin-bottom: 0.22rem;
+    }
+
+    .asc-sidebar-list {
+      list-style: none;
+    }
+
+    .asc-sidebar-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 1.5px solid transparent;
+      padding: 0.16rem 0.55rem;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.3;
+      color: var(--text-muted);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.24s ease, border-color 0.24s ease, padding-left 0.24s ease;
+    }
+
+    .asc-sidebar-link:hover {
+      color: var(--text-secondary);
+      border-left-color: rgba(154, 145, 132, 0.35);
+      padding-left: 0.68rem;
+    }
+
+    .asc-sidebar-link.is-active {
+      color: var(--theme-bright);
+      border-left-color: var(--theme-accent);
+      padding-left: 0.72rem;
+    }
+
+    @media (max-width: 980px) {
+      .page-shell {
+        flex-direction: column;
+        gap: 1.1rem;
+        padding: 1.25rem 1rem 3rem;
+      }
+
+      .asc-sidebar {
+        position: static;
+        width: 100%;
+        flex: none;
+        max-height: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.85rem;
+        padding: 0;
+      }
+
+      .asc-sidebar-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.2rem 0.65rem;
+        margin-bottom: 0.2rem;
+      }
+
+      .asc-sidebar-class {
+        padding-left: 0;
+        margin-bottom: 0;
+        font-size: 0.62rem;
+      }
+
+      .asc-sidebar-list {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.2rem 0.75rem;
+      }
+
+      .asc-sidebar-link {
+        display: inline-block;
+        width: auto;
+        border-left: none;
+        padding: 0.12rem 0;
+        font-size: 0.76rem;
+      }
+
+      .asc-sidebar-link:hover,
+      .asc-sidebar-link.is-active {
+        padding-left: 0;
+      }
+    }
+
+    @media print {
+      .asc-sidebar {
+        display: none !important;
+      }
+    }
+
+    .container {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 1380px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .class-section {
+      position: relative;
+      isolation: isolate;
+      margin-bottom: 3rem;
+      border: 1px solid var(--border-iron);
+      background-color: var(--bg-panel);
+      border-radius: 4px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .class-header {
+      position: relative;
+      z-index: 2;
+      padding: 1.2rem 1.5rem;
+      background: rgba(10, 9, 8, 0.88);
+      border-bottom: 1px solid var(--border-iron);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .class-title {
+      font-family: "Cinzel", serif;
+      font-size: 1.48rem;
+      color: var(--text-primary);
+      letter-spacing: 0.05em;
+    }
+
+    .class-meta {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ascendancies-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      padding: 1.6rem;
+    }
+
+    /* Larger ascendancy cards with dominant-color palette support */
+    .ascendancy-card {
+      --card-accent: var(--theme-accent);
+      --card-bright: var(--theme-bright);
+      --card-glow: var(--theme-glow);
+      --card-tint: var(--theme-tint);
+      --card-border: var(--theme-border);
+
+      position: relative;
+      isolation: isolate;
+      min-height: 440px;
+      border: 1px solid var(--border-iron);
+      background-color: #0c0a09;
+      border-radius: 5px;
+      overflow: hidden;
+      scroll-margin-top: 4.5rem;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .ascendancy-card.has-custom-palette {
+      border-color: color-mix(in srgb, var(--card-border) 68%, var(--border-iron));
+    }
+
+    .ascendancy-card-bg-layer {
+      position: absolute;
+      inset: -14px;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(5px) brightness(0.42) saturate(1.12);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.03);
+      transition: opacity 0.25s ease;
+    }
+
+    .ascendancy-card.has-bg-art .ascendancy-card-bg-layer {
+      opacity: 0.58;
+    }
+
+    .ascendancy-card.has-bg-art.is-focused .ascendancy-card-bg-layer {
+      opacity: 0.72;
+      filter: blur(4px) brightness(0.48) saturate(1.16);
+    }
+
+    .ascendancy-card-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 18% 26%, var(--card-tint), transparent 58%),
+        linear-gradient(
+          180deg,
+          rgba(8, 7, 7, 0.46) 0%,
+          rgba(7, 6, 6, 0.68) 100%
+        );
+      pointer-events: none;
+    }
+
+    .ascendancy-card > :not(.ascendancy-card-bg-layer):not(.ascendancy-card-scrim) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ascendancy-card.is-focused {
+      border-color: var(--card-accent);
+      box-shadow: 0 0 26px var(--card-glow);
+    }
+
+    .ascendancy-top {
+      display: grid;
+      grid-template-columns: minmax(340px, 500px) 1fr;
+      border-bottom: 1px solid var(--border-iron);
+      align-items: stretch;
+      min-height: 290px;
+    }
+
+    @media (max-width: 920px) {
+      .ascendancy-top {
+        grid-template-columns: 1fr;
+        min-height: 0;
+      }
+    }
+
+    .ascendancy-art-box {
+      position: relative;
+      min-height: 290px;
+      height: 100%;
+      background: rgba(5, 5, 5, 0.92);
+      border-right: 1px solid var(--border-iron);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    body:not(.visitor-mode) .ascendancy-art-box {
+      cursor: pointer;
+    }
+
+    body:not(.visitor-mode) .ascendancy-art-box:hover .art-placeholder-label,
+    body:not(.visitor-mode) .ascendancy-art-box:hover .art-change-badge {
+      border-color: var(--card-accent);
+      color: var(--card-bright);
+    }
+
+    @media (max-width: 920px) {
+      .ascendancy-art-box {
+        border-right: none;
+        border-bottom: 1px solid var(--border-iron);
+        min-height: 250px;
+        max-height: 360px;
+      }
+    }
+
+    .ascendancy-art {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    body.visitor-mode .art-change-badge,
+    body.visitor-mode .art-placeholder-label {
+      display: none;
+    }
+
+    .art-change-badge {
+      position: absolute;
+      right: 0.7rem;
+      bottom: 0.7rem;
+      padding: 0.32rem 0.68rem;
+      font-family: "Cinzel", serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      background: rgba(8, 7, 7, 0.9);
+      border: 1px solid var(--border-iron);
+      border-radius: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .art-placeholder-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 1.25rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      background: rgba(6, 5, 5, 0.84);
+      border: 1px dashed transparent;
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .ascendancy-info {
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(11, 9, 8, 0.44);
+    }
+
+    .ascendancy-name {
+      font-family: "Cinzel", serif;
+      font-size: 1.38rem;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+      transition: color 0.22s ease;
+    }
+
+    .ascendancy-card.has-custom-palette .ascendancy-name,
+    .ascendancy-card.is-focused .ascendancy-name {
+      color: var(--card-bright);
+    }
+
+    .ascendancy-desc {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      max-width: 70ch;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: rgba(8, 7, 7, 0.52);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    thead th {
+      text-align: left;
+      font-family: "Cinzel", serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: rgba(9, 8, 8, 0.88);
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border-iron);
+    }
+
+    .ascendancy-card.is-focused thead th {
+      color: var(--card-bright);
+      border-bottom-color: var(--card-border);
+    }
+
+    tbody td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid rgba(35, 32, 29, 0.75);
+      vertical-align: middle;
+      font-size: 0.92rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .cell-input,
+    .cell-select {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-iron);
+      border-radius: 3px;
+      padding: 0.5rem 0.68rem;
+      font-size: 0.88rem;
+      font-family: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cell-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .cell-input:focus,
+    .cell-select:focus {
+      outline: none;
+      border-color: var(--card-accent);
+      box-shadow: 0 0 0 2px var(--card-glow);
+    }
+
+    .custom-skill-input {
+      margin-top: 0.4rem;
+    }
+
+    .build-link {
+      color: var(--card-bright);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--card-border);
+      padding-bottom: 1px;
+    }
+
+    .build-link:hover {
+      border-bottom-color: var(--card-bright);
+    }
+
+    .empty-cell {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .empty-builds-msg {
+      padding: 1.15rem 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .row-actions {
+      padding: 0.8rem 1rem;
+      background: rgba(10, 9, 9, 0.86);
+      border-top: 1px solid var(--border-iron);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-add {
+      background: #100e0d;
+      color: var(--text-primary);
+      border: 1px solid var(--border-iron);
+      border-radius: 3px;
+      padding: 0.48rem 0.95rem;
+      font-family: "Cinzel", serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-add:hover {
+      border-color: var(--card-accent);
+      color: var(--card-bright);
+    }
+
+    @media print {
+      .toolbar {
+        display: none !important;
+      }
+      body {
+        background: var(--bg-abyss) !important;
+        color: var(--text-primary) !important;
+      }
+      .class-section,
+      .ascendancy-card {
+        break-inside: avoid;
+        content-visibility: visible;
+      }
+    }
+  </style>
+</head>
+<body data-active-asc="neutral" class="visitor-mode">
+  <header class="hero" id="top-hero">
+    <h1>Build Index</h1>
+  </header>
+
+  <nav class="toolbar" aria-label="Editor controls and mode switcher">
+    <select class="asc-picker-select editor-only-control" id="asc-picker" aria-label="Jump to an ascendancy">
+      <option value="">-- Jump to Ascendancy --</option>
+    </select>
+    <button type="button" class="btn-neutral editor-only-control" id="reset-theme-btn">Neutral Landing</button>
+    <button type="button" class="btn-mode active" id="toggle-mode-btn">Display Builds (Visitor)</button>
+    <button type="button" class="btn-export editor-only-control" id="export-html-btn">Export Visitor HTML</button>
+    <button type="button" class="btn-export editor-only-control" id="export-pdf-btn">Export Visitor PDF</button>
+    <button type="button" class="btn-reset editor-only-control" id="clear-storage-btn">Reset Entries</button>
+  </nav>
+
+  <div class="page-shell">
+    <aside class="asc-sidebar" id="asc-sidebar" aria-label="Ascendancies navigation"></aside>
+    <main class="container" id="index-root"></main>
+  </div>
+  <input type="file" id="art-file-input" accept="image/*" style="display: none;" />
+
+  <script>
+    const STORAGE_KEY = "poe2_build_index_v20_fast_large_cards";
+    const IDB_NAME = "poe2_build_index_idb_v1";
+    const IDB_STORE = "ascendancy_art";
+    const INITIAL_ROWS_PER_ASCENDANCY = 2;
+
+    let isDisplayOnlyMode = true;
+    let hoveredOrScrolledAscKey = "";
+    let pendingUploadAscKey = "";
+    const memoryArtUrls = {}; // In-memory art cache hydrated from IndexedDB
+    const memoryPalettes = {}; // Extracted palette tokens per ascendancy key
+
+    const POE2_SKILL_GROUPS = {
+      attack: [
+        "Armor Breaker",
+        "Armour Piercing Rounds",
+        "Barbed Spear",
+        "Barrage",
+        "Blood Hunt",
+        "Bone Blast",
+        "Cluster Grenade",
+        "Crushing Impact",
+        "Disengage",
+        "Earthshatter",
+        "Electric Spear",
+        "Explosive Grenade",
+        "Explosive Shot",
+        "Falling Thunder",
+        "Ferocious Roar",
+        "Fangs of Frost",
+        "Flurry",
+        "Fragmentation Rounds",
+        "Galvanic Shards",
+        "Gas Arrow",
+        "Gas Grenade",
+        "Glacial Lance",
+        "Hammer of the Gods",
+        "High Velocity Rounds",
+        "Ice Shot",
+        "Ice Strike",
+        "Impaler",
+        "Incendiary Shot",
+        "Infernal Cry",
+        "Killing Palm",
+        "Leap Slam",
+        "Lightning Arrow",
+        "Lightning Rod",
+        "Magnetic Salvo",
+        "Maim",
+        "Molten Blast",
+        "Oil Grenade",
+        "Permafrost Bolts",
+        "Plague Nova",
+        "Plasma Blast",
+        "Pounce",
+        "Power Siphon",
+        "Primal Strikes",
+        "Rake",
+        "Rapid Shot",
+        "Rending Thrust",
+        "Rolling Slam",
+        "Scattershot",
+        "Shattering Palm",
+        "Shield Charge",
+        "Shield Wall",
+        "Shockwave Totem",
+        "Snipe",
+        "Spearfield",
+        "Spiral Volley",
+        "Staggering Palm",
+        "Storm Lance",
+        "Sunder",
+        "Tempest Flurry",
+        "Thunderous Leap",
+        "Twister",
+        "Vaulting Impact",
+        "Voltaic Mark",
+        "Whirlwind Assault",
+        "Wind Serpent's Fury"
+      ],
+      spell: [
+        "Arc",
+        "Ball Lightning",
+        "Blight",
+        "Blood Boil",
+        "Bone Cage",
+        "Bone Offering",
+        "Bone Storm",
+        "Cast on Critical",
+        "Cast on Freeze",
+        "Cast on Ignite",
+        "Cast on Shock",
+        "Cast on Minion Death",
+        "Cold Snap",
+        "Comet",
+        "Conductivity",
+        "Contagion",
+        "Corpse Conservation",
+        "Dark Effigy",
+        "Despair",
+        "Detonate Dead",
+        "Divine Bolt",
+        "Divine Retribution",
+        "Ember Fusillade",
+        "Enfeeble",
+        "Essence Drain",
+        "Eye of Winter",
+        "Fireball",
+        "Firestorm",
+        "Flameblast",
+        "Flame Wall",
+        "Flammability",
+        "Frost Bomb",
+        "Frostbolt",
+        "Frost Wall",
+        "Grim Feast",
+        "Hexblast",
+        "Hypothermia",
+        "Ice Nova",
+        "Incinerate",
+        "Living Bomb",
+        "Lightning Conduit",
+        "Lightning Storm",
+        "Lightning Warp",
+        "Mana Drain",
+        "Mana Tempest",
+        "Metamorphosis",
+        "Pain Offering",
+        "Profane Ritual",
+        "Raise Zombie",
+        "Reaper",
+        "Ravenous Swarm",
+        "Sacrifice",
+        "Sigil of Power",
+        "Skeletal Arsonist",
+        "Skeletal Brute",
+        "Skeletal Cleric",
+        "Skeletal Frost Mage",
+        "Skeletal Reaver",
+        "Skeletal Sniper",
+        "Skeletal Storm Mage",
+        "Skeletal Warrior",
+        "Solar Orb",
+        "Soul Offering",
+        "Spark",
+        "Spectral Wolf",
+        "Storm Call",
+        "Summon Infernal Hound",
+        "Summon Raging Spirits",
+        "Temporal Chains",
+        "Unearth",
+        "Unleash Flame",
+        "Vulnerability",
+        "Withering Presence",
+        "Wolves of the Pack"
+      ]
+    };
+
+    const POE2_CLASSES = [
+      {
+        id: "warrior",
+        name: "Warrior",
+        role: "Strength • Melee, Slams, Totems & Smithing",
+        ascendancies: [
+          { name: "Titan", artTone: "Warm Stone & Ember", desc: "Ancestrally empowered slams, heavy stun and passive tree scaling.", artUrl: "" },
+          { name: "Warbringer", artTone: "Crimson & Iron", desc: "Corpse-detonating warcries, totems and shield-focused defense.", artUrl: "" },
+          { name: "Smith of Kitava", artTone: "Forge Flame & Crimson", desc: "Weapon and armor smithing, fire-linked resistances and mitigation.", artUrl: "" }
+        ]
+      },
+      {
+        id: "monk",
+        name: "Monk",
+        role: "Dexterity / Intelligence • Martial Arts, Elemental & Darkness",
+        ascendancies: [
+          { name: "Invoker", artTone: "Storm Sky & Frost", desc: "Fast elemental strikes, elemental ailments and attack/spell synergies.", artUrl: "" },
+          { name: "Acolyte of Chayula", artTone: "Candle Magenta & Violet", desc: "Chaos damage, darkness and Chayula mechanics.", artUrl: "" },
+          { name: "Martial Artist", artTone: "Sacred Amber", desc: "Martial arts combos, strike chains and combat flow.", artUrl: "" }
+        ]
+      },
+      {
+        id: "ranger",
+        name: "Ranger",
+        role: "Dexterity • Bows, Projectiles & Flasks",
+        ascendancies: [
+          { name: "Deadeye", artTone: "Forest Emerald", desc: "Additional projectiles, accuracy, attack speed and ranged control.", artUrl: "" },
+          { name: "Pathfinder", artTone: "Moss & Venom Green", desc: "Flask mastery, spreading poisons and unrestricted movement.", artUrl: "" }
+        ]
+      },
+      {
+        id: "huntress",
+        name: "Huntress",
+        role: "Dexterity • Hunt, Companions & Rituals",
+        ascendancies: [
+          { name: "Amazon", artTone: "Canopy Teal", desc: "High accuracy, exposed weaknesses and elemental bursts on charge spending.", artUrl: "" },
+          { name: "Spirit Walker", artTone: "Spirit Jade", desc: "Nature spirits, companions and companion/idol scaling.", artUrl: "" },
+          { name: "Ritualist", artTone: "Ritual Rose-Crimson", desc: "Life recovery, bleed and ritual skills.", artUrl: "" }
+        ]
+      },
+      {
+        id: "mercenary",
+        name: "Mercenary",
+        role: "Strength / Dexterity • Crossbows, Tactics & Gems",
+        ascendancies: [
+          { name: "Tactician", artTone: "Tactical Ochre", desc: "Tactical battlefield control, deployment and support setups.", artUrl: "" },
+          { name: "Witchhunter", artTone: "Hunter Rust", desc: "Spellcaster hunting and high-threat target takedowns.", artUrl: "" },
+          { name: "Gemling Legionnaire", artTone: "Gilded Gem Gold", desc: "Socketed gem synergies, attribute stacking and gear flexibility.", artUrl: "" }
+        ]
+      },
+      {
+        id: "witch",
+        name: "Witch",
+        role: "Intelligence • Occult, Minions, Blood & Lich",
+        ascendancies: [
+          { name: "Infernalist", artTone: "Hellfire Orange", desc: "Hellflame replacing mana, infernal hound and elemental archon.", artUrl: "" },
+          { name: "Blood Mage", artTone: "Crimson Blood & Gold", desc: "Blood magic, critical strikes, spell leech and life/energy shield conversion.", artUrl: "" },
+          { name: "Lich", artTone: "Arcane Violet", desc: "Curses, chaos explosions and energy shield synergies.", artUrl: "" },
+          { name: "Abyssal Lich", artTone: "Abyssal Purple", desc: "Abyssal specialization focused on chaos and necromantic magic.", artUrl: "" }
+        ]
+      },
+      {
+        id: "sorceress",
+        name: "Sorceress",
+        role: "Intelligence • Elemental, Time & Djinn",
+        ascendancies: [
+          { name: "Stormweaver", artTone: "Tempest Blue", desc: "Elemental storms, shock/chill and elemental spell power.", artUrl: "" },
+          { name: "Chronomancer", artTone: "Chrono Cyan-Blue", desc: "Time manipulation, cooldown resets and temporal control.", artUrl: "" },
+          { name: "Disciple of Varashta", artTone: "Djinn Gold", desc: "Commanding Djinn (Navira, Kelari, Ruzhan) and energy shield.", artUrl: "" }
+        ]
+      },
+      {
+        id: "druid",
+        name: "Druid",
+        role: "Strength / Intelligence • Nature, Oracle & Shamanism",
+        ascendancies: [
+          { name: "Oracle", artTone: "Omen Olive-Lime", desc: "Omens, foresight and nature/spirit spell mastery.", artUrl: "" },
+          { name: "Shaman", artTone: "Grove Pine", desc: "Shamanic magic, natural elements and protective spirits.", artUrl: "" }
+        ]
+      },
+      {
+        id: "shadow",
+        name: "Shadow",
+        role: "Dexterity / Intelligence • Criticals, Infiltration & Shadows",
+        ascendancies: [
+          { name: "Infiltrator", artTone: "Nocturne Slate-Blue", desc: "Stealth, ambush, elusive mobility and swift takedowns.", artUrl: "" },
+          { name: "Assassin", artTone: "Nightshade Purple", desc: "Devastating critical strikes, lethal ailments and targeted execution.", artUrl: "" }
+        ]
+      },
+      {
+        id: "duelist",
+        name: "Duelist",
+        role: "Strength / Dexterity • Swords, Stances, Banners & Companions",
+        ascendancies: [
+          { name: "Master at Arms", artTone: "Arena Amber & Steel", desc: "Versatile weapon and combat mastery across multiple setups and setups.", artUrl: "" },
+          { name: "Knight", artTone: "Gilded Plate & Valour", desc: "Squire companion, War Banners, Glory/Valour mechanics and mounted charge.", artUrl: "" }
+        ]
+      }
+    ];
+
+    /* IndexedDB persistence for imported images */
+    function openArtDatabase() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+          return reject(new Error("IndexedDB not available"));
+        }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error("Failed to open IndexedDB"));
+      });
+    }
+
+    async function idbGetAllArt() {
+      try {
+        const db = await openArtDatabase();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const store = tx.objectStore(IDB_STORE);
+          const map = {};
+          const req = store.openCursor();
+          req.onsuccess = () => {
+            const cursor = req.result;
+            if (cursor) {
+              if (typeof cursor.value === "string" && cursor.value.trim()) {
+                map[String(cursor.key)] = cursor.value.trim();
+              }
+              cursor.continue();
+            } else {
+              resolve(map);
+            }
+          };
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        return {};
+      }
+    }
+
+    async function idbPutArt(key, dataUrl) {
+      try {
+        const db = await openArtDatabase();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.put(dataUrl, key);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    async function idbClearArt() {
+      try {
+        const db = await openArtDatabase();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.clear();
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        // Ignore IDB errors
+      }
+    }
+
+    /* Color extraction: weights main/dominant vivid colors from the imported image */
+    function rgbToHsl(r, g, b) {
+      r /= 255;
+      g /= 255;
+      b /= 255;
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      let h = 0;
+      let s = 0;
+      const l = (max + min) / 2;
+
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r:
+            h = (g - b) / d + (g < b ? 6 : 0);
+            break;
+          case g:
+            h = (b - r) / d + 2;
+            break;
+          case b:
+            h = (r - g) / d + 4;
+            break;
+        }
+        h /= 6;
+      }
+      return { h: h * 360, s, l };
+    }
+
+    function hslToRgb(h, s, l) {
+      h = ((h % 360) + 360) % 360;
+      s = Math.max(0, Math.min(1, s));
+      l = Math.max(0, Math.min(1, l));
+      const c = (1 - Math.abs(2 * l - 1)) * s;
+      const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+      const m = l - c / 2;
+      let r1 = 0;
+      let g1 = 0;
+      let b1 = 0;
+
+      if (h < 60) {
+        r1 = c; g1 = x; b1 = 0;
+      } else if (h < 120) {
+        r1 = x; g1 = c; b1 = 0;
+      } else if (h < 180) {
+        r1 = 0; g1 = c; b1 = x;
+      } else if (h < 240) {
+        r1 = 0; g1 = x; b1 = c;
+      } else if (h < 300) {
+        r1 = x; g1 = 0; b1 = c;
+      } else {
+        r1 = c; g1 = 0; b1 = x;
+      }
+
+      return {
+        r: Math.round((r1 + m) * 255),
+        g: Math.round((g1 + m) * 255),
+        b: Math.round((b1 + m) * 255)
+      };
+    }
+
+    function rgbToHex(r, g, b) {
+      return (
+        "#" +
+        [r, g, b]
+          .map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0"))
+          .join("")
+      );
+    }
+
+    function buildPaletteFromRgb(r, g, b) {
+      const hsl = rgbToHsl(r, g, b);
+      const accentSat = hsl.s < 0.08 ? 0.06 : Math.max(0.42, Math.min(0.76, hsl.s * 1.15));
+      const accentLight = Math.max(0.44, Math.min(0.62, hsl.l < 0.25 ? 0.52 : hsl.l));
+      const brightSat = hsl.s < 0.08 ? 0.08 : Math.max(0.48, Math.min(0.85, hsl.s * 1.1));
+      const brightLight = Math.max(0.74, Math.min(0.86, hsl.l + 0.26));
+      const borderLight = Math.max(0.22, Math.min(0.36, accentLight * 0.52));
+
+      const accentRgb = hslToRgb(hsl.h, accentSat, accentLight);
+      const brightRgb = hslToRgb(hsl.h, brightSat, brightLight);
+      const borderRgb = hslToRgb(hsl.h, accentSat, borderLight);
+
+      return {
+        accent: rgbToHex(accentRgb.r, accentRgb.g, accentRgb.b),
+        bright: rgbToHex(brightRgb.r, brightRgb.g, brightRgb.b),
+        glow: `rgba(${accentRgb.r}, ${accentRgb.g}, ${accentRgb.b}, 0.18)`,
+        tint: `rgba(${accentRgb.r}, ${accentRgb.g}, ${accentRgb.b}, 0.11)`,
+        border: rgbToHex(borderRgb.r, borderRgb.g, borderRgb.b)
+      };
+    }
+
+    function extractDominantPaletteFromSrc(src) {
+      return new Promise((resolve) => {
+        if (!src) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.decoding = "async";
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            const size = 32; // Fast sampling for instant startup and color extraction
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return resolve(null);
+            ctx.drawImage(img, 0, 0, size, size);
+            const data = ctx.getImageData(0, 0, size, size).data;
+
+            const buckets = new Array(13).fill(null).map(() => ({
+              count: 0,
+              weight: 0,
+              rSum: 0,
+              gSum: 0,
+              bSum: 0
+            }));
+
+            for (let i = 0; i < data.length; i += 4) {
+              const a = data[i + 3];
+              if (a < 128) continue;
+              const r = data[i];
+              const g = data[i + 1];
+              const b = data[i + 2];
+              const hsl = rgbToHsl(r, g, b);
+
+              if (hsl.l < 0.08 || hsl.l > 0.94) continue;
+
+              const isNeutral = hsl.s < 0.14;
+              const bucketIdx = isNeutral ? 12 : Math.floor((((hsl.h % 360) + 360) % 360) / 30) % 12;
+
+              const chromaFactor = isNeutral ? 0.45 : 0.75 + hsl.s * 1.15;
+              const bucket = buckets[bucketIdx];
+              bucket.count += 1;
+              bucket.weight += chromaFactor;
+              bucket.rSum += r * chromaFactor;
+              bucket.gSum += g * chromaFactor;
+              bucket.bSum += b * chromaFactor;
+            }
+
+            let bestBucket = null;
+            for (const bkt of buckets) {
+              if (bkt.count === 0) continue;
+              if (!bestBucket || bkt.weight > bestBucket.weight) {
+                bestBucket = bkt;
+              }
+            }
+
+            if (!bestBucket || bestBucket.weight <= 0) return resolve(null);
+
+            const avgR = bestBucket.rSum / bestBucket.weight;
+            const avgG = bestBucket.gSum / bestBucket.weight;
+            const avgB = bestBucket.bSum / bestBucket.weight;
+            resolve(buildPaletteFromRgb(avgR, avgG, avgB));
+          } catch {
+            resolve(null);
+          }
+        };
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function applyPaletteToSingleCardAndDom(key, pal) {
+      if (pal) {
+        memoryPalettes[key] = pal;
+      } else {
+        delete memoryPalettes[key];
+      }
+      const card = document.getElementById(`asc-${key}`);
+      if (card) {
+        applyCardPaletteToDom(card, key);
+      }
+      if (hoveredOrScrolledAscKey === key) {
+        applyThemeState();
+      }
+    }
+
+    function hydratePalettesInBackground(artMap) {
+      const entries = Object.entries(artMap || {});
+      if (entries.length === 0) return;
+
+      const runNext = async (idx) => {
+        if (idx >= entries.length) return;
+        const [key, src] = entries[idx];
+        if (src && !memoryPalettes[key]) {
+          const pal = await extractDominantPaletteFromSrc(src);
+          applyPaletteToSingleCardAndDom(key, pal);
+        }
+        // Yield slightly to keep initial render & scroll snappy
+        if ("requestIdleCallback" in window) {
+          requestIdleCallback(() => runNext(idx + 1), { timeout: 60 });
+        } else {
+          setTimeout(() => runNext(idx + 1), 8);
+        }
+      };
+
+      runNext(0);
+    }
+
+    function applyCardPaletteToDom(card, cardKey) {
+      const pal = memoryPalettes[cardKey];
+      if (pal) {
+        card.classList.add("has-custom-palette");
+        card.style.setProperty("--card-accent", pal.accent);
+        card.style.setProperty("--card-bright", pal.bright);
+        card.style.setProperty("--card-glow", pal.glow);
+        card.style.setProperty("--card-tint", pal.tint);
+        card.style.setProperty("--card-border", pal.border);
+      } else {
+        card.classList.remove("has-custom-palette");
+        card.style.removeProperty("--card-accent");
+        card.style.removeProperty("--card-bright");
+        card.style.removeProperty("--card-glow");
+        card.style.removeProperty("--card-tint");
+        card.style.removeProperty("--card-border");
+      }
+    }
+
+    function applyThemeState() {
+      const effectiveAsc = hoveredOrScrolledAscKey || "neutral";
+      document.body.setAttribute("data-active-asc", effectiveAsc);
+
+      const customPal = effectiveAsc !== "neutral" ? memoryPalettes[effectiveAsc] : null;
+      if (customPal) {
+        document.body.style.setProperty("--theme-accent", customPal.accent);
+        document.body.style.setProperty("--theme-bright", customPal.bright);
+        document.body.style.setProperty("--theme-glow", customPal.glow);
+        document.body.style.setProperty("--theme-tint", customPal.tint);
+        document.body.style.setProperty("--theme-border", customPal.border);
+      } else {
+        document.body.style.removeProperty("--theme-accent");
+        document.body.style.removeProperty("--theme-bright");
+        document.body.style.removeProperty("--theme-glow");
+        document.body.style.removeProperty("--theme-tint");
+        document.body.style.removeProperty("--theme-border");
+      }
+
+      document.querySelectorAll(".ascendancy-card").forEach((card) => {
+        const cardKey = card.getAttribute("data-asc-key") || "";
+        card.classList.toggle("is-focused", effectiveAsc === cardKey);
+      });
+
+      document.querySelectorAll(".asc-sidebar-link").forEach((link) => {
+        const linkKey = link.getAttribute("data-asc-key") || "";
+        link.classList.toggle("is-active", effectiveAsc === linkKey);
+      });
+    }
+
+    function populateAscendancySidebar() {
+      const sidebar = document.getElementById("asc-sidebar");
+      if (!sidebar) return;
+      const frag = document.createDocumentFragment();
+
+      POE2_CLASSES.forEach((cls) => {
+        const group = document.createElement("div");
+        group.className = "asc-sidebar-group";
+
+        const classLabel = document.createElement("div");
+        classLabel.className = "asc-sidebar-class";
+        classLabel.textContent = cls.name;
+        group.appendChild(classLabel);
+
+        const list = document.createElement("ul");
+        list.className = "asc-sidebar-list";
+
+        cls.ascendancies.forEach((asc) => {
+          const key = `${cls.id}__${asc.name}`;
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "asc-sidebar-link";
+          btn.setAttribute("data-asc-key", key);
+          btn.textContent = asc.name;
+          btn.addEventListener("click", () => {
+            jumpToAscendancy(key);
+          });
+          li.appendChild(btn);
+          list.appendChild(li);
+        });
+
+        group.appendChild(list);
+        frag.appendChild(group);
+      });
+
+      sidebar.replaceChildren(frag);
+    }
+
+    function populateAscendancyPicker() {
+      const picker = document.getElementById("asc-picker");
+      picker.innerHTML = `<option value="">-- Jump to Ascendancy --</option>`;
+      const frag = document.createDocumentFragment();
+      POE2_CLASSES.forEach((cls) => {
+        cls.ascendancies.forEach((asc) => {
+          const key = `${cls.id}__${asc.name}`;
+          const opt = document.createElement("option");
+          opt.value = key;
+          opt.textContent = `${asc.name} (${cls.name})`;
+          frag.appendChild(opt);
+        });
+      });
+      picker.appendChild(frag);
+    }
+
+    let activeScrollAnimId = 0;
+    let isProgrammaticScrolling = false;
+    let programmaticScrollUnlockTimer = 0;
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function getTargetScrollY(target, stickyOffset) {
+      const currentY = window.scrollY || window.pageYOffset || 0;
+      const rect = target.getBoundingClientRect();
+      const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      return Math.max(0, Math.min(maxScrollY, currentY + rect.top - stickyOffset));
+    }
+
+    function jumpToAscendancy(key) {
+      if (!key) return;
+      const target = document.getElementById(`asc-${key}`);
+      if (!target) return;
+
+      if (activeScrollAnimId) {
+        cancelAnimationFrame(activeScrollAnimId);
+        activeScrollAnimId = 0;
+      }
+      clearTimeout(programmaticScrollUnlockTimer);
+
+      hoveredOrScrolledAscKey = key;
+      isProgrammaticScrolling = true;
+      applyThemeState();
+
+      const toolbar = document.querySelector(".toolbar");
+      const stickyOffset = toolbar && getComputedStyle(toolbar).display !== "none"
+        ? toolbar.getBoundingClientRect().height + 18
+        : 24;
+
+      const startY = window.scrollY || window.pageYOffset || 0;
+      const initialDestY = getTargetScrollY(target, stickyOffset);
+      const initialDelta = Math.abs(initialDestY - startY);
+
+      if (initialDelta < 2) {
+        window.scrollTo(0, initialDestY);
+        isProgrammaticScrolling = false;
+        return;
+      }
+
+      const duration = Math.min(540, Math.max(260, initialDelta * 0.11));
+      const startTime = performance.now();
+      let lastAppliedY = startY;
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = easeInOutCubic(progress);
+
+        // Track currentDestY smoothly along the easing curve without dividing by eased
+        const currentDestY = getTargetScrollY(target, stickyOffset);
+        const idealY = startY + (currentDestY - startY) * eased;
+
+        // If user manually scrolled during animation, yield gracefully
+        const actualY = window.scrollY || window.pageYOffset || 0;
+        if (Math.abs(actualY - lastAppliedY) > 18) {
+          activeScrollAnimId = 0;
+          isProgrammaticScrolling = false;
+          return;
+        }
+
+        const nextY = progress < 1 ? idealY : currentDestY;
+        window.scrollTo(0, nextY);
+        lastAppliedY = nextY;
+
+        if (progress < 1) {
+          activeScrollAnimId = requestAnimationFrame(step);
+        } else {
+          activeScrollAnimId = 0;
+          programmaticScrollUnlockTimer = setTimeout(() => {
+            isProgrammaticScrolling = false;
+          }, 80);
+        }
+      }
+
+      activeScrollAnimId = requestAnimationFrame(step);
+    }
+
+    let cachedState = null;
+
+    function loadSavedState() {
+      if (cachedState) return cachedState;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          cachedState = { builds: {}, artByAsc: {} };
+          return cachedState;
+        }
+        const parsed = JSON.parse(raw);
+        cachedState = {
+          builds: parsed && parsed.builds && typeof parsed.builds === "object" ? parsed.builds : {},
+          artByAsc: parsed && parsed.artByAsc && typeof parsed.artByAsc === "object" ? parsed.artByAsc : {}
+        };
+        return cachedState;
+      } catch {
+        cachedState = { builds: {}, artByAsc: {} };
+        return cachedState;
+      }
+    }
+
+    function saveState(state) {
+      cachedState = state;
+      const lightArtByAsc = {};
+      if (state.artByAsc && typeof state.artByAsc === "object") {
+        Object.keys(state.artByAsc).forEach((k) => {
+          const val = state.artByAsc[k];
+          if (typeof val === "string" && val.length < 250000) {
+            lightArtByAsc[k] = val;
+          }
+        });
+      }
+      const compactPayload = {
+        builds: state.builds || {},
+        artByAsc: lightArtByAsc
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(compactPayload));
+        return true;
+      } catch {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ builds: state.builds || {}, artByAsc: {} }));
+        } catch {
+          // Ignore quota exceeded
+        }
+        return false;
+      }
+    }
+
+    function getResolvedArtUrl(cardKey, defaultUrl, artByAsc) {
+      if (memoryArtUrls[cardKey]) {
+        return memoryArtUrls[cardKey];
+      }
+      if (artByAsc && typeof artByAsc[cardKey] === "string" && artByAsc[cardKey].trim() !== "") {
+        return artByAsc[cardKey].trim();
+      }
+      return (defaultUrl || "").trim();
+    }
+
+    function applyCardBackgroundToDom(card, artUrl) {
+      const bgLayer = card.querySelector(".ascendancy-card-bg-layer");
+      const cleanUrl = (artUrl || "").trim();
+      if (cleanUrl && bgLayer) {
+        card.classList.add("has-bg-art");
+        bgLayer.style.backgroundImage = `url("${cleanUrl.replace(/"/g, "%22")}")`;
+      } else {
+        card.classList.remove("has-bg-art");
+        if (bgLayer) bgLayer.style.backgroundImage = "";
+      }
+    }
+
+    function resolveSkillLabel(rowData) {
+      if (!rowData) return "";
+      if (rowData.skillMode === "__CUSTOM__") {
+        return (rowData.skillCustom || "").trim();
+      }
+      const val = (rowData.skillMode || "").trim();
+      if (val.startsWith("attack::") || val.startsWith("spell::")) {
+        return val.split("::")[1] || "";
+      }
+      return val;
+    }
+
+    function resolveSkillTag(rowData) {
+      if (!rowData || !rowData.skillMode) return "";
+      if (rowData.skillMode.startsWith("attack::")) return "Attack";
+      if (rowData.skillMode.startsWith("spell::")) return "Spell";
+      return "";
+    }
+
+    function isRowFilled(rowData) {
+      if (!rowData) return false;
+      const name = (rowData.name || "").trim();
+      const skill = resolveSkillLabel(rowData);
+      const l1 = (rowData.link1 || "").trim();
+      const l2 = (rowData.link2 || "").trim();
+      return Boolean(name || skill || l1 || l2);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderLinkCell(url, label) {
+      const clean = (url || "").trim();
+      if (!clean) {
+        return `<span class="empty-cell">—</span>`;
+      }
+      const safeHref = /^(https?:\/\/)/i.test(clean) ? clean : "#";
+      const escaped = escapeHtml(clean);
+      return `<a class="build-link" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">${label}</a> <span style="color: var(--text-secondary); font-size: 0.78rem;">(${escaped})</span>`;
+    }
+
+    function buildSkillSelect(selectedValue, customValue) {
+      const wrapper = document.createElement("div");
+
+      const select = document.createElement("select");
+      select.className = "cell-select";
+      select.setAttribute("aria-label", "Main Skill");
+
+      const defaultOpt = document.createElement("option");
+      defaultOpt.value = "";
+      defaultOpt.textContent = "-- Select Main Skill --";
+      select.appendChild(defaultOpt);
+
+      const attackGroup = document.createElement("optgroup");
+      attackGroup.label = "Tag: Attack";
+      POE2_SKILL_GROUPS.attack.forEach((skill) => {
+        const opt = document.createElement("option");
+        opt.value = `attack::${skill}`;
+        opt.textContent = `[Attack] ${skill}`;
+        if (selectedValue === `attack::${skill}`) opt.selected = true;
+        attackGroup.appendChild(opt);
+      });
+      select.appendChild(attackGroup);
+
+      const spellGroup = document.createElement("optgroup");
+      spellGroup.label = "Tag: Spell";
+      POE2_SKILL_GROUPS.spell.forEach((skill) => {
+        const opt = document.createElement("option");
+        opt.value = `spell::${skill}`;
+        opt.textContent = `[Spell] ${skill}`;
+        if (selectedValue === `spell::${skill}`) opt.selected = true;
+        spellGroup.appendChild(opt);
+      });
+      select.appendChild(spellGroup);
+
+      const customOpt = document.createElement("option");
+      customOpt.value = "__CUSTOM__";
+      customOpt.textContent = "Other skill (custom input)...";
+      if (selectedValue === "__CUSTOM__") customOpt.selected = true;
+      select.appendChild(customOpt);
+
+      const customInput = document.createElement("input");
+      customInput.type = "text";
+      customInput.className = "cell-input custom-skill-input";
+      customInput.placeholder = "Enter main skill name...";
+      customInput.value = customValue || "";
+      customInput.style.display = selectedValue === "__CUSTOM__" ? "block" : "none";
+
+      select.addEventListener("change", () => {
+        customInput.style.display = select.value === "__CUSTOM__" ? "block" : "none";
+        if (select.value !== "__CUSTOM__") {
+          customInput.value = "";
+        }
+      });
+
+      wrapper.appendChild(select);
+      wrapper.appendChild(customInput);
+
+      return { wrapper, select, customInput };
+    }
+
+    function createEditableBuildRow(rowIndex, rowData = {}, onChange) {
+      const tr = document.createElement("tr");
+
+      const tdName = document.createElement("td");
+      const nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.className = "cell-input";
+      nameInput.placeholder = `Build Name #${rowIndex + 1}`;
+      nameInput.value = rowData.name || "";
+      nameInput.setAttribute("aria-label", "Build Name");
+      tdName.appendChild(nameInput);
+
+      const tdSkill = document.createElement("td");
+      const { wrapper: skillWrapper, select: skillSelect, customInput: skillCustom } = buildSkillSelect(
+        rowData.skillMode || "",
+        rowData.skillCustom || ""
+      );
+      tdSkill.appendChild(skillWrapper);
+
+      const tdLink1 = document.createElement("td");
+      const link1Input = document.createElement("input");
+      link1Input.type = "url";
+      link1Input.className = "cell-input";
+      link1Input.placeholder = "https://... (Link 1: PoB / Planner / Guide)";
+      link1Input.value = rowData.link1 || "";
+      link1Input.setAttribute("aria-label", "Link 1");
+      tdLink1.appendChild(link1Input);
+
+      const tdLink2 = document.createElement("td");
+      const link2Input = document.createElement("input");
+      link2Input.type = "url";
+      link2Input.className = "cell-input";
+      link2Input.placeholder = "https://... (Link 2: Video / Forum / Filter)";
+      link2Input.value = rowData.link2 || "";
+      link2Input.setAttribute("aria-label", "Link 2");
+      tdLink2.appendChild(link2Input);
+
+      const emitChange = () => {
+        onChange({
+          name: nameInput.value,
+          skillMode: skillSelect.value,
+          skillCustom: skillCustom.value,
+          link1: link1Input.value,
+          link2: link2Input.value
+        });
+      };
+
+      [nameInput, skillSelect, skillCustom, link1Input, link2Input].forEach((el) => {
+        el.addEventListener("input", emitChange);
+        el.addEventListener("change", emitChange);
+      });
+
+      tr.appendChild(tdName);
+      tr.appendChild(tdSkill);
+      tr.appendChild(tdLink1);
+      tr.appendChild(tdLink2);
+
+      return tr;
+    }
+
+    function createReadOnlyBuildRow(rowData) {
+      const tr = document.createElement("tr");
+      const buildName = (rowData.name || "").trim();
+      const skillName = resolveSkillLabel(rowData);
+      const skillTag = resolveSkillTag(rowData);
+
+      tr.innerHTML = `
+        <td>${buildName ? `<strong>${escapeHtml(buildName)}</strong>` : `<span class="empty-cell">Untitled</span>`}</td>
+        <td>${
+          skillName
+            ? `${escapeHtml(skillName)}${skillTag ? ` <span style="color: var(--text-secondary); font-size: 0.78rem;">[${escapeHtml(skillTag)}]</span>` : ""}`
+            : `<span class="empty-cell">—</span>`
+        }</td>
+        <td>${renderLinkCell(rowData.link1, "Link 1")}</td>
+        <td>${renderLinkCell(rowData.link2, "Link 2")}</td>
+      `;
+      return tr;
+    }
+
+    function updateHeaderAndToolbar() {
+      const subtitle = document.getElementById("hero-subtitle");
+      const toggleBtn = document.getElementById("toggle-mode-btn");
+
+      document.body.classList.toggle("visitor-mode", isDisplayOnlyMode);
+
+      if (subtitle) {
+        subtitle.textContent = "";
+      }
+
+      if (isDisplayOnlyMode) {
+        toggleBtn.textContent = "Display Builds (Visitor)";
+        toggleBtn.classList.add("active");
+      } else {
+        toggleBtn.textContent = "Editor Mode (Active)";
+        toggleBtn.classList.remove("active");
+      }
+    }
+
+    let ascObserver = null;
+
+    function attachAscendancyObservers() {
+      if (ascObserver) {
+        ascObserver.disconnect();
+      }
+
+      const cards = Array.from(document.querySelectorAll(".ascendancy-card"));
+
+      cards.forEach((card) => {
+        const key = card.getAttribute("data-asc-key") || "";
+        card.addEventListener("mouseenter", () => {
+          hoveredOrScrolledAscKey = key;
+          applyThemeState();
+        });
+        card.addEventListener("mouseleave", () => {
+          if (hoveredOrScrolledAscKey === key) {
+            hoveredOrScrolledAscKey = "";
+            applyThemeState();
+          }
+        });
+      });
+
+      ascObserver = new IntersectionObserver(
+        (entries) => {
+          if (isProgrammaticScrolling) return;
+          const hero = document.getElementById("top-hero");
+          const heroVisible = hero ? hero.getBoundingClientRect().bottom > 80 : false;
+          if (heroVisible) {
+            hoveredOrScrolledAscKey = "";
+            applyThemeState();
+            return;
+          }
+
+          const visibleEntries = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+          if (visibleEntries.length > 0) {
+            hoveredOrScrolledAscKey = visibleEntries[0].target.getAttribute("data-asc-key") || "";
+            applyThemeState();
+          }
+        },
+        {
+          threshold: [0.2, 0.45, 0.7],
+          rootMargin: "-10% 0px -35% 0px"
+        }
+      );
+
+      cards.forEach((card) => ascObserver.observe(card));
+    }
+
+    function renderIndex() {
+      updateHeaderAndToolbar();
+      const root = document.getElementById("index-root");
+      const state = loadSavedState();
+      const mainFragment = document.createDocumentFragment();
+      let stateMutated = false;
+
+      POE2_CLASSES.forEach((cls) => {
+        const section = document.createElement("section");
+        section.className = "class-section";
+        section.id = cls.id;
+
+        section.innerHTML = `
+          <div class="class-header">
+            <h2 class="class-title">${cls.name}</h2>
+            <span class="class-meta">${cls.role}</span>
+          </div>
+          <div class="ascendancies-grid"></div>
+        `;
+
+        const grid = section.querySelector(".ascendancies-grid");
+        const gridFragment = document.createDocumentFragment();
+
+        cls.ascendancies.forEach((asc) => {
+          const cardKey = `${cls.id}__${asc.name}`;
+          let existingRows = state.builds[cardKey];
+          if (!Array.isArray(existingRows) || existingRows.length === 0) {
+            existingRows = Array.from({ length: INITIAL_ROWS_PER_ASCENDANCY }, () => ({}));
+            state.builds[cardKey] = existingRows;
+            stateMutated = true;
+          }
+
+          const resolvedArt = getResolvedArtUrl(cardKey, asc.artUrl, state.artByAsc);
+          const hasArt = Boolean(resolvedArt);
+
+          const card = document.createElement("article");
+          card.className = "ascendancy-card";
+          card.id = `asc-${cardKey}`;
+          card.setAttribute("data-asc-key", cardKey);
+
+          card.innerHTML = `
+            <div class="ascendancy-card-bg-layer" aria-hidden="true"></div>
+            <div class="ascendancy-card-scrim" aria-hidden="true"></div>
+            <div class="ascendancy-top">
+              <div class="ascendancy-art-box" title="${isDisplayOnlyMode ? `${asc.name} illustration` : "Click to choose artwork from your files"}">
+                ${
+                  hasArt
+                    ? `<img class="ascendancy-art" src="${escapeHtml(resolvedArt)}" alt="${escapeHtml(asc.name)} illustration" decoding="async" />`
+                    : `<div class="art-placeholder-label">
+                        <strong>${escapeHtml(asc.name)}</strong>
+                        <span>Click to choose image file</span>
+                      </div>`
+                }
+                <span class="art-change-badge">${hasArt ? "Change Image" : "Browse File"}</span>
+              </div>
+              <div class="ascendancy-info">
+                <h3 class="ascendancy-name">${escapeHtml(asc.name)}</h3>
+                <p class="ascendancy-desc">${escapeHtml(asc.desc)}</p>
+              </div>
+            </div>
+            <div class="table-wrap"></div>
+          `;
+
+          applyCardBackgroundToDom(card, resolvedArt);
+          applyCardPaletteToDom(card, cardKey);
+
+          const artBox = card.querySelector(".ascendancy-art-box");
+          artBox.addEventListener("click", () => {
+            if (isDisplayOnlyMode) return;
+            pendingUploadAscKey = cardKey;
+            const fileInput = document.getElementById("art-file-input");
+            fileInput.value = "";
+            fileInput.click();
+          });
+
+          const tableWrap = card.querySelector(".table-wrap");
+
+          if (isDisplayOnlyMode) {
+            const filledRows = existingRows.filter(isRowFilled);
+            if (filledRows.length === 0) {
+              tableWrap.innerHTML = `<p class="empty-builds-msg">No builds listed for this ascendancy yet.</p>`;
+            } else {
+              const table = document.createElement("table");
+              table.innerHTML = `
+                <thead>
+                  <tr>
+                    <th style="width: 26%;">Build Name</th>
+                    <th style="width: 24%;">Main Skill</th>
+                    <th style="width: 25%;">Link 1</th>
+                    <th style="width: 25%;">Link 2</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              `;
+              const tbody = table.querySelector("tbody");
+              const rowsFrag = document.createDocumentFragment();
+              filledRows.forEach((r) => rowsFrag.appendChild(createReadOnlyBuildRow(r)));
+              tbody.appendChild(rowsFrag);
+              tableWrap.appendChild(table);
+            }
+          } else {
+            const table = document.createElement("table");
+            table.innerHTML = `
+              <thead>
+                <tr>
+                  <th style="width: 26%;">Build Name</th>
+                  <th style="width: 26%;">Main Skill</th>
+                  <th style="width: 24%;">Link 1</th>
+                  <th style="width: 24%;">Link 2</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            `;
+            const tbody = table.querySelector("tbody");
+            const rowsFrag = document.createDocumentFragment();
+
+            existingRows.forEach((rowData, idx) => {
+              const tr = createEditableBuildRow(idx, rowData, (updatedRow) => {
+                state.builds[cardKey][idx] = updatedRow;
+                saveState(state);
+              });
+              rowsFrag.appendChild(tr);
+            });
+            tbody.appendChild(rowsFrag);
+
+            const actions = document.createElement("div");
+            actions.className = "row-actions";
+            const addBtn = document.createElement("button");
+            addBtn.type = "button";
+            addBtn.className = "btn-add";
+            addBtn.textContent = "+ Add Build";
+            addBtn.addEventListener("click", () => {
+              const nextIdx = state.builds[cardKey].length;
+              const newRowData = {};
+              state.builds[cardKey].push(newRowData);
+              const tr = createEditableBuildRow(nextIdx, newRowData, (updatedRow) => {
+                state.builds[cardKey][nextIdx] = updatedRow;
+                saveState(state);
+              });
+              tbody.appendChild(tr);
+              saveState(state);
+            });
+            actions.appendChild(addBtn);
+
+            tableWrap.appendChild(table);
+            card.appendChild(actions);
+          }
+
+          gridFragment.appendChild(card);
+        });
+
+        grid.appendChild(gridFragment);
+        mainFragment.appendChild(section);
+      });
+
+      root.replaceChildren(mainFragment);
+
+      if (stateMutated) {
+        saveState(state);
+      }
+      attachAscendancyObservers();
+      applyThemeState();
+    }
+
+    function readImageAsDataUrl(src) {
+      return new Promise((resolve) => {
+        if (!src) return resolve("");
+        const trimmed = String(src).trim();
+        if (/^data:/i.test(trimmed)) return resolve(trimmed);
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = img.naturalWidth || img.width;
+            canvas.height = img.naturalHeight || img.height;
+            const ctx = canvas.getContext("2d");
+            if (!ctx || !canvas.width || !canvas.height) return resolve(trimmed);
+            ctx.drawImage(img, 0, 0);
+            resolve(canvas.toDataURL("image/jpeg", 0.9));
+          } catch {
+            resolve(trimmed);
+          }
+        };
+        img.onerror = () => resolve(trimmed);
+        img.src = trimmed;
+      });
+    }
+
+    async function buildEmbeddedArtMap(state) {
+      const embeddedMap = {};
+      for (const cls of POE2_CLASSES) {
+        for (const asc of cls.ascendancies) {
+          const key = `${cls.id}__${asc.name}`;
+          const url = getResolvedArtUrl(key, asc.artUrl, state.artByAsc);
+          if (url) {
+            embeddedMap[key] = await readImageAsDataUrl(url);
+          }
+        }
+      }
+      return embeddedMap;
+    }
+
+    async function buildStandaloneVisitorHtml() {
+      const state = loadSavedState();
+      const persistedArt = await idbGetAllArt();
+      Object.assign(memoryArtUrls, persistedArt);
+
+      for (const cls of POE2_CLASSES) {
+        for (const asc of cls.ascendancies) {
+          const key = `${cls.id}__${asc.name}`;
+          const artUrl = getResolvedArtUrl(key, asc.artUrl, state.artByAsc);
+          if (artUrl && !memoryPalettes[key]) {
+            const extractedPal = await extractDominantPaletteFromSrc(artUrl);
+            if (extractedPal) {
+              memoryPalettes[key] = extractedPal;
+            }
+          }
+        }
+      }
+
+      const embeddedArt = await buildEmbeddedArtMap(state);
+      const styleBlock = document.querySelector("style") ? document.querySelector("style").outerHTML : "";
+
+      const sectionsHtml = POE2_CLASSES.map((cls) => {
+        const cardsHtml = cls.ascendancies.map((asc) => {
+          const cardKey = `${cls.id}__${asc.name}`;
+          const artSrc = embeddedArt[cardKey] || "";
+          const hasArt = Boolean(artSrc);
+          const pal = memoryPalettes[cardKey];
+
+          const cardStyleAttr = pal
+            ? ` style="--card-accent: ${pal.accent}; --card-bright: ${pal.bright}; --card-glow: ${pal.glow}; --card-tint: ${pal.tint}; --card-border: ${pal.border};"`
+            : "";
+          const bgLayerStyle = hasArt
+            ? ` style="background-image: url('${escapeHtml(artSrc)}');"`
+            : "";
+
+          const rows = Array.isArray(state.builds[cardKey]) ? state.builds[cardKey].filter(isRowFilled) : [];
+          let tableHtml = `<p class="empty-builds-msg">No builds listed for this ascendancy yet.</p>`;
+
+          if (rows.length > 0) {
+            const bodyRows = rows.map((r) => {
+              const bName = (r.name || "").trim();
+              const sName = resolveSkillLabel(r);
+              const sTag = resolveSkillTag(r);
+              return `
+                <tr>
+                  <td>${bName ? `<strong>${escapeHtml(bName)}</strong>` : `<span class="empty-cell">Untitled</span>`}</td>
+                  <td>${
+                    sName
+                      ? `${escapeHtml(sName)}${sTag ? ` <span style="color: var(--text-secondary); font-size: 0.78rem;">[${escapeHtml(sTag)}]</span>` : ""}`
+                      : `<span class="empty-cell">—</span>`
+                  }</td>
+                  <td>${renderLinkCell(r.link1, "Link 1")}</td>
+                  <td>${renderLinkCell(r.link2, "Link 2")}</td>
+                </tr>
+              `;
+            }).join("");
+
+            tableHtml = `
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 26%;">Build Name</th>
+                    <th style="width: 24%;">Main Skill</th>
+                    <th style="width: 25%;">Link 1</th>
+                    <th style="width: 25%;">Link 2</th>
+                  </tr>
+                </thead>
+                <tbody>${bodyRows}</tbody>
+              </table>
+            `;
+          }
+
+          return `
+            <article class="ascendancy-card${hasArt ? " has-bg-art" : ""}${pal ? " has-custom-palette" : ""}" id="asc-${escapeHtml(cardKey)}" data-asc-key="${escapeHtml(cardKey)}"${cardStyleAttr}>
+              <div class="ascendancy-card-bg-layer" aria-hidden="true"${bgLayerStyle}></div>
+              <div class="ascendancy-card-scrim" aria-hidden="true"></div>
+              <div class="ascendancy-top">
+                <div class="ascendancy-art-box">
+                  ${hasArt ? `<img class="ascendancy-art" src="${escapeHtml(artSrc)}" alt="${escapeHtml(asc.name)} illustration" />` : ""}
+                </div>
+                <div class="ascendancy-info">
+                  <h3 class="ascendancy-name">${escapeHtml(asc.name)}</h3>
+                  <p class="ascendancy-desc">${escapeHtml(asc.desc)}</p>
+                </div>
+              </div>
+              <div class="table-wrap">${tableHtml}</div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <section class="class-section" id="${escapeHtml(cls.id)}">
+            <div class="class-header">
+              <h2 class="class-title">${escapeHtml(cls.name)}</h2>
+              <span class="class-meta">${escapeHtml(cls.role)}</span>
+            </div>
+            <div class="ascendancies-grid">${cardsHtml}</div>
+          </section>
+        `;
+      }).join("");
+
+      const serializedPalettes = JSON.stringify(memoryPalettes).replace(/</g, "\u003c");
+
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  ${styleBlock}
+</head>
+<body data-active-asc="neutral" class="visitor-mode visitor-export">
+  <header class="hero" id="top-hero">
+    <h1>Build Index</h1>
+  </header>
+
+  <div class="page-shell">
+    <aside class="asc-sidebar" id="asc-sidebar" aria-label="Ascendancies navigation"></aside>
+    <main class="container" id="index-root">${sectionsHtml}</main>
+  </div>
+
+  <script>
+    const customPalettes = ${serializedPalettes};
+    let activeAsc = "";
+
+    function updateTheme() {
+      document.body.setAttribute("data-active-asc", activeAsc || "neutral");
+      const pal = activeAsc ? customPalettes[activeAsc] : null;
+      if (pal) {
+        document.body.style.setProperty("--theme-accent", pal.accent);
+        document.body.style.setProperty("--theme-bright", pal.bright);
+        document.body.style.setProperty("--theme-glow", pal.glow);
+        document.body.style.setProperty("--theme-tint", pal.tint);
+        document.body.style.setProperty("--theme-border", pal.border);
+      } else {
+        document.body.style.removeProperty("--theme-accent");
+        document.body.style.removeProperty("--theme-bright");
+        document.body.style.removeProperty("--theme-glow");
+        document.body.style.removeProperty("--theme-tint");
+        document.body.style.removeProperty("--theme-border");
+      }
+
+      document.querySelectorAll(".ascendancy-card").forEach((card) => {
+        card.classList.toggle("is-focused", card.getAttribute("data-asc-key") === activeAsc);
+      });
+
+      document.querySelectorAll(".asc-sidebar-link").forEach((link) => {
+        link.classList.toggle("is-active", link.getAttribute("data-asc-key") === activeAsc);
+      });
+    }
+
+    let exportScrollAnimId = 0;
+    let isExportProgrammaticScroll = false;
+
+    function easeInOutCubicExport(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function getExportTargetScrollY(card) {
+      const currentY = window.scrollY || window.pageYOffset || 0;
+      const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      return Math.max(0, Math.min(maxScrollY, currentY + card.getBoundingClientRect().top - 24));
+    }
+
+    function smoothScrollToCardExport(card, key) {
+      if (!card) return;
+      if (exportScrollAnimId) {
+        cancelAnimationFrame(exportScrollAnimId);
+        exportScrollAnimId = 0;
+      }
+      activeAsc = key;
+      isExportProgrammaticScroll = true;
+      updateTheme();
+
+      const startY = window.scrollY || window.pageYOffset || 0;
+      const initialDestY = getExportTargetScrollY(card);
+      const initialDelta = Math.abs(initialDestY - startY);
+      if (initialDelta < 2) {
+        window.scrollTo(0, initialDestY);
+        isExportProgrammaticScrolling = false;
+        return;
+      }
+      const duration = Math.min(540, Math.max(260, initialDelta * 0.11));
+      const startTime = performance.now();
+      let lastAppliedY = startY;
+
+      function step(now) {
+        const p = Math.min(1, (now - startTime) / duration);
+        const eased = easeInOutCubicExport(p);
+        const currentDestY = getExportTargetScrollY(card);
+        const idealY = startY + (currentDestY - startY) * eased;
+
+        const actualY = window.scrollY || window.pageYOffset || 0;
+        if (Math.abs(actualY - lastAppliedY) > 18) {
+          exportScrollAnimId = 0;
+          isExportProgrammaticScroll = false;
+          return;
+        }
+
+        const nextY = p < 1 ? idealY : currentDestY;
+        window.scrollTo(0, nextY);
+        lastAppliedY = nextY;
+        if (p < 1) {
+          exportScrollAnimId = requestAnimationFrame(step);
+        } else {
+          exportScrollAnimId = 0;
+          setTimeout(() => { isExportProgrammaticScroll = false; }, 80);
+        }
+      }
+      exportScrollAnimId = requestAnimationFrame(step);
+    }
+
+    (function buildExportSidebar() {
+      const sidebar = document.getElementById("asc-sidebar");
+      if (!sidebar) return;
+      const sections = Array.from(document.querySelectorAll(".class-section"));
+      sections.forEach((sec) => {
+        const titleEl = sec.querySelector(".class-title");
+        const cards = Array.from(sec.querySelectorAll(".ascendancy-card"));
+        if (cards.length === 0) return;
+
+        const group = document.createElement("div");
+        group.className = "asc-sidebar-group";
+
+        if (titleEl && titleEl.textContent.trim()) {
+          const classLabel = document.createElement("div");
+          classLabel.className = "asc-sidebar-class";
+          classLabel.textContent = titleEl.textContent.trim();
+          group.appendChild(classLabel);
+        }
+
+        const ul = document.createElement("ul");
+        ul.className = "asc-sidebar-list";
+
+        cards.forEach((card) => {
+          const key = card.getAttribute("data-asc-key") || "";
+          const nameEl = card.querySelector(".ascendancy-name");
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "asc-sidebar-link";
+          btn.setAttribute("data-asc-key", key);
+          btn.textContent = nameEl ? nameEl.textContent.trim() : key;
+          btn.addEventListener("click", () => {
+            smoothScrollToCardExport(card, key);
+          });
+          li.appendChild(btn);
+          ul.appendChild(li);
+        });
+
+        group.appendChild(ul);
+        sidebar.appendChild(group);
+      });
+    })();
+
+    document.querySelectorAll(".ascendancy-card").forEach((card) => {
+      const key = card.getAttribute("data-asc-key") || "";
+      card.addEventListener("mouseenter", () => {
+        activeAsc = key;
+        updateTheme();
+      });
+      card.addEventListener("mouseleave", () => {
+        if (activeAsc === key) {
+          activeAsc = "";
+          updateTheme();
+        }
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      if (isExportProgrammaticScroll) return;
+      const hero = document.getElementById("top-hero");
+      if (hero && hero.getBoundingClientRect().bottom > 80) {
+        activeAsc = "";
+        updateTheme();
+        return;
+      }
+      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible.length > 0) {
+        activeAsc = visible[0].target.getAttribute("data-asc-key") || "";
+        updateTheme();
+      }
+    }, { threshold: [0.2, 0.45, 0.7], rootMargin: "-10% 0px -35% 0px" });
+
+    document.querySelectorAll(".ascendancy-card").forEach((c) => observer.observe(c));
+  <\/script>
+</body>
+</html>`;
+    }
+
+    async function exportVisitorHtmlFile() {
+      const htmlString = await buildStandaloneVisitorHtml();
+      const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "poe2-ascendancy-builds-visitor.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function exportVisitorPdf() {
+      const htmlString = await buildStandaloneVisitorHtml();
+      const printWin = window.open("", "_blank");
+      if (!printWin) {
+        window.print();
+        return;
+      }
+      printWin.document.open();
+      printWin.document.write(htmlString);
+      printWin.document.close();
+      printWin.onload = () => {
+        setTimeout(() => {
+          printWin.focus();
+          printWin.print();
+        }, 350);
+      };
+    }
+
+    document.getElementById("art-file-input").addEventListener("change", async (e) => {
+      if (isDisplayOnlyMode) return;
+      const file = e.target.files && e.target.files[0];
+      const targetKey = pendingUploadAscKey;
+      pendingUploadAscKey = "";
+      if (!file || !targetKey) return;
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        if (typeof reader.result !== "string") return;
+        const dataUrl = reader.result;
+        memoryArtUrls[targetKey] = dataUrl;
+
+        const pal = await extractDominantPaletteFromSrc(dataUrl);
+        if (pal) {
+          memoryPalettes[targetKey] = pal;
+        } else {
+          delete memoryPalettes[targetKey];
+        }
+
+        await idbPutArt(targetKey, dataUrl);
+
+        const state = loadSavedState();
+        state.artByAsc[targetKey] = dataUrl;
+        saveState(state);
+        renderIndex();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("asc-picker").addEventListener("change", (e) => {
+      const value = e.target.value;
+      jumpToAscendancy(value);
+      e.target.value = "";
+    });
+
+    document.getElementById("reset-theme-btn").addEventListener("click", () => {
+      if (activeScrollAnimId) {
+        cancelAnimationFrame(activeScrollAnimId);
+        activeScrollAnimId = 0;
+      }
+      isProgrammaticScrolling = true;
+      hoveredOrScrolledAscKey = "";
+      applyThemeState();
+      const startY = window.scrollY || window.pageYOffset || 0;
+      const duration = Math.min(650, Math.max(320, startY * 0.2));
+      const startTime = performance.now();
+      function stepTop(now) {
+        const p = Math.min(1, (now - startTime) / duration);
+        window.scrollTo(0, startY * (1 - easeInOutCubic(p)));
+        if (p < 1) {
+          activeScrollAnimId = requestAnimationFrame(stepTop);
+        } else {
+          activeScrollAnimId = 0;
+          setTimeout(() => { isProgrammaticScrolling = false; }, 120);
+        }
+      }
+      activeScrollAnimId = requestAnimationFrame(stepTop);
+    });
+
+    document.getElementById("toggle-mode-btn").addEventListener("click", () => {
+      isDisplayOnlyMode = !isDisplayOnlyMode;
+      renderIndex();
+    });
+
+    document.getElementById("export-html-btn").addEventListener("click", () => {
+      exportVisitorHtmlFile();
+    });
+
+    document.getElementById("export-pdf-btn").addEventListener("click", () => {
+      exportVisitorPdf();
+    });
+
+    document.getElementById("clear-storage-btn").addEventListener("click", async () => {
+      if (isDisplayOnlyMode) return;
+      Object.keys(memoryArtUrls).forEach((k) => delete memoryArtUrls[k]);
+      Object.keys(memoryPalettes).forEach((k) => delete memoryPalettes[k]);
+      await idbClearArt();
+      cachedState = { builds: {}, artByAsc: {} };
+      localStorage.removeItem(STORAGE_KEY);
+      renderIndex();
+    });
+
+    async function initApp() {
+      populateAscendancyPicker();
+      populateAscendancySidebar();
+      const persistedArt = await idbGetAllArt();
+      Object.assign(memoryArtUrls, persistedArt);
+
+      // Render DOM immediately without waiting on canvas color analysis of every image
+      renderIndex();
+
+      const saved = loadSavedState();
+      const combinedArt = { ...(saved.artByAsc || {}), ...memoryArtUrls };
+      hydratePalettesInBackground(combinedArt);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
