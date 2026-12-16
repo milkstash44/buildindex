@@ -229,7 +229,7 @@
       --theme-border: #665124;
     }
 
-    * {
+- {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -1131,58 +1131,148 @@
       {
         id: "witch",
         name: "Witch",
-        role: "Intelligence • Occult, Minions, Blood & Lich",
+        role: "Intelligence • Minions, Occult, Chaos & Blood",
         ascendancies: [
-          { name: "Infernalist", artTone: "Hellfire Orange", desc: "Hellflame replacing mana, infernal hound and elemental archon.", artUrl: "infernalist.png" },
-          { name: "Blood Mage", artTone: "Crimson Blood & Gold", desc: "Blood magic, critical strikes, spell leech and life/energy shield conversion.", artUrl: "bloodmage.png" },
-          { name: "Lich", artTone: "Arcane Violet", desc: "Curses, chaos explosions and energy shield synergies.", artUrl: "lich.png" },
-          { name: "Abyssal Lich", artTone: "Abyssal Purple", desc: "Abyssal specialization focused on chaos and necromantic magic.", artUrl: "" }
+          { name: "Infernalist", artTone: "Hellfire & Demon Flame", desc: "Demon form, infernal flame and minion/fire synergies.", artUrl: "infernalist.png" },
+          { name: "Blood Mage", artTone: "Crimson Blood", desc: "Life-cost spellcasting, critical strike scaling and sanguine boons.", artUrl: "bloodmage.png" },
+          { name: "Lich", artTone: "Soul Violet", desc: "Undying phylactery mechanics, chaos/es scaling and curses.", artUrl: "lich.png" },
+          { name: "Abyssal Lich", artTone: "Abyssal Indigo", desc: "Abyssal corruption, dark rituals and occult mastery.", artUrl: "abyssallich.png" }
         ]
       },
       {
         id: "sorceress",
         name: "Sorceress",
-        role: "Intelligence • Elemental, Time & Djinn",
+        role: "Intelligence • Elemental Mastery, Tempo & Ancient Power",
         ascendancies: [
-          { name: "Stormweaver", artTone: "Tempest Blue", desc: "Elemental storms, shock/chill and elemental spell power.", artUrl: "stormcaller.png" },
-          { name: "Chronomancer", artTone: "Chrono Cyan-Blue", desc: "Time manipulation, cooldown resets and temporal control.", artUrl: "chronomancer.png" },
-          { name: "Disciple of Varashta", artTone: "Djinn Gold", desc: "Commanding Djinn (Navira, Kelari, Ruzhan) and energy shield.", artUrl: "disciple.png" }
+          { name: "Stormweaver", artTone: "Arcane & Tempest Blue", desc: "Extra elemental effects, shocks, freezes and storm control.", artUrl: "stormweaver.png" },
+          { name: "Chronomancer", artTone: "Aether & Frost Cyan", desc: "Cooldown manipulation, time slowdowns and temporal resets.", artUrl: "chronomancer.png" },
+          { name: "Disciple of Varashta", artTone: "Varashta Gold", desc: "Ancient Varashtan relics, gilded power and arcane discipline.", artUrl: "discipleofvarashta.png" }
         ]
       },
       {
         id: "druid",
         name: "Druid",
-        role: "Strength / Intelligence • Nature, Oracle & Shamanism",
+        role: "Strength / Intelligence • Shapeshifting, Nature & Primal Magic",
         ascendancies: [
-          { name: "Oracle", artTone: "Omen Olive-Lime", desc: "Omens, foresight and nature/spirit spell mastery.", artUrl: "oracle.png" },
-          { name: "Shaman", artTone: "Grove Pine", desc: "Shamanic magic, natural elements and protective spirits.", artUrl: "shaman.png" }
+          { name: "Oracle", artTone: "Verdant & Sunlit Olive", desc: "Foresight, primal nature magic and adaptive casting.", artUrl: "oracle.png" },
+          { name: "Shaman", artTone: "Ancient Grove & Moss", desc: "Ancestral spirits, totemic/nature bonds and wild communion.", artUrl: "shaman.png" }
         ]
       },
       {
         id: "shadow",
         name: "Shadow",
-        role: "Dexterity / Intelligence • Criticals, Infiltration & Shadows",
+        role: "Dexterity / Intelligence • Ambush, Lethality & Stealth",
         ascendancies: [
-          { name: "Infiltrator", artTone: "Nocturne Slate-Blue", desc: "Stealth, ambush, elusive mobility and swift takedowns.", artUrl: "infiltrator.png" },
-          { name: "Assassin", artTone: "Nightshade Purple", desc: "Devastating critical strikes, lethal ailments and targeted execution.", artUrl: "assassin.png" }
+          { name: "Infiltrator", artTone: "Nocturne Slate Blue", desc: "Covert strikes, evasion/es hybrid tactics and precision.", artUrl: "infiltrator.png" },
+          { name: "Assassin", artTone: "Nightshade Violet", desc: "Critical strikes, poison/bleed lethality and single-target execution.", artUrl: "assassin.png" }
         ]
       },
       {
         id: "duelist",
         name: "Duelist",
-        role: "Strength / Dexterity • Swords, Stances, Banners & Companions",
+        role: "Strength / Dexterity • Bladework, Stance & Chivalry",
         ascendancies: [
-          { name: "Master at Arms", artTone: "Arena Amber & Steel", desc: "Versatile weapon and combat mastery across multiple setups and setups.", artUrl: "masteratarms.png" },
-          { name: "Knight", artTone: "Gilded Plate & Valour", desc: "Squire companion, War Banners, Glory/Valour mechanics and mounted charge.", artUrl: "knight.png" }
+          { name: "Master at Arms", artTone: "Burnished Steel & Amber", desc: "Weapon mastery, stance switching and counter-attacking precision.", artUrl: "masteratarms.png" },
+          { name: "Knight", artTone: "Royal Gold & Heraldry", desc: "Armored dueling, banners/defenses and disciplined combat.", artUrl: "knight.png" }
         ]
       }
     ];
 
-    /* IndexedDB persistence for imported images */
-    function openArtDatabase() {
+    function ascKey(classId, ascName) {
+      return `${classId}__${ascName}`;
+    }
+
+    function ascDomId(classId, ascName) {
+      return `asc-${classId}-${ascName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+    }
+
+    function makeEmptyRow() {
+      return {
+        name: "",
+        skillMode: "",
+        skillCustom: "",
+        link1: "",
+        link2: ""
+      };
+    }
+
+    function getDefaultState() {
+      const state = { buildsByAsc: {} };
+      POE2_CLASSES.forEach((cls) => {
+        cls.ascendancies.forEach((asc) => {
+          const key = ascKey(cls.id, asc.name);
+          state.buildsByAsc[key] = Array.from({ length: INITIAL_ROWS_PER_ASCENDANCY }, makeEmptyRow);
+        });
+      });
+      return state;
+    }
+
+    function normalizeRow(raw) {
+      const r = raw && typeof raw === "object" ? raw : {};
+      let skillMode = typeof r.skillMode === "string" ? r.skillMode : "";
+      let skillCustom = typeof r.skillCustom === "string" ? r.skillCustom : "";
+
+      if (!skillMode && typeof r.skill === "string" && r.skill.trim()) {
+        const legacy = r.skill.trim();
+        const inAttack = POE2_SKILL_GROUPS.attack.includes(legacy);
+        const inSpell = POE2_SKILL_GROUPS.spell.includes(legacy);
+        if (inAttack) {
+          skillMode = `attack::${legacy}`;
+        } else if (inSpell) {
+          skillMode = `spell::${legacy}`;
+        } else {
+          skillMode = "__CUSTOM__";
+          skillCustom = legacy;
+        }
+      }
+
+      return {
+        name: typeof r.name === "string" ? r.name : "",
+        skillMode,
+        skillCustom,
+        link1: typeof r.link1 === "string" ? r.link1 : "",
+        link2: typeof r.link2 === "string" ? r.link2 : ""
+      };
+    }
+
+    function loadSavedState() {
+      const fallback = getDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return fallback;
+
+        const merged = getDefaultState();
+        if (parsed.buildsByAsc && typeof parsed.buildsByAsc === "object") {
+          Object.keys(merged.buildsByAsc).forEach((key) => {
+            if (Array.isArray(parsed.buildsByAsc[key])) {
+              const rows = parsed.buildsByAsc[key].map(normalizeRow);
+              merged.buildsByAsc[key] = rows.length ? rows : [makeEmptyRow()];
+            }
+          });
+        }
+        return merged;
+      } catch (_err) {
+        return fallback;
+      }
+    }
+
+    let appState = loadSavedState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_err) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function openArtDb() {
       return new Promise((resolve, reject) => {
         if (!("indexedDB" in window)) {
-          return reject(new Error("IndexedDB not available"));
+          reject(new Error("IndexedDB unavailable"));
+          return;
         }
         const req = indexedDB.open(IDB_NAME, 1);
         req.onupgradeneeded = () => {
@@ -1192,68 +1282,117 @@
           }
         };
         req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error || new Error("Failed to open IndexedDB"));
+        req.onerror = () => reject(req.error);
       });
+    }
+
+    async function idbSetArt(key, dataUrl) {
+      memoryArtUrls[key] = dataUrl;
+      try {
+        const db = await openArtDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(dataUrl, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_err) {
+        // Fallback to in-memory cache
+      }
     }
 
     async function idbGetAllArt() {
       try {
-        const db = await openArtDatabase();
-        return await new Promise((resolve, reject) => {
+        const db = await openArtDb();
+        const entries = await new Promise((resolve, reject) => {
           const tx = db.transaction(IDB_STORE, "readonly");
           const store = tx.objectStore(IDB_STORE);
-          const map = {};
-          const req = store.openCursor();
-          req.onsuccess = () => {
-            const cursor = req.result;
-            if (cursor) {
-              if (typeof cursor.value === "string" && cursor.value.trim()) {
-                map[String(cursor.key)] = cursor.value.trim();
-              }
-              cursor.continue();
-            } else {
-              resolve(map);
-            }
-          };
-          req.onerror = () => reject(req.error);
+          const keysReq = store.getAllKeys();
+          const valsReq = store.getAll();
+          tx.oncomplete = () => resolve({ keys: keysReq.result || [], vals: valsReq.result || [] });
+          tx.onerror = () => reject(tx.error);
         });
-      } catch {
-        return {};
-      }
-    }
-
-    async function idbPutArt(key, dataUrl) {
-      try {
-        const db = await openArtDatabase();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(IDB_STORE, "readwrite");
-          const store = tx.objectStore(IDB_STORE);
-          const req = store.put(dataUrl, key);
-          req.onsuccess = () => resolve();
-          req.onerror = () => reject(req.error);
+        entries.keys.forEach((k, idx) => {
+          if (typeof k === "string" && typeof entries.vals[idx] === "string") {
+            memoryArtUrls[k] = entries.vals[idx];
+          }
         });
-        return true;
-      } catch {
-        return false;
+      } catch (_err) {
+        // Ignore IndexedDB read errors
       }
     }
 
     async function idbClearArt() {
+      Object.keys(memoryArtUrls).forEach((k) => delete memoryArtUrls[k]);
       try {
-        const db = await openArtDatabase();
+        const db = await openArtDb();
         await new Promise((resolve, reject) => {
           const tx = db.transaction(IDB_STORE, "readwrite");
-          const store = tx.objectStore(IDB_STORE);
-          const req = store.clear();
-          req.onsuccess = () => resolve();
-          req.onerror = () => reject(req.error);
+          tx.objectStore(IDB_STORE).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
         });
-      } catch {
-        // Ignore IDB errors
+      } catch (_err) {
+        // Ignore
       }
     }
 
-    /* Color extraction: weights main/dominant vivid colors from the imported image */
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/`/g, "&#96;");
+    }
+
+    function sanitizeUrl(url) {
+      const trimmed = String(url || "").trim();
+      if (!trimmed) return "";
+      if (/^(https?:\/\/|\/\/|\/|\.|data:image\/)/i.test(trimmed)) {
+        return trimmed;
+      }
+      if (/^[a-zA-Z0-9._-]+(\/[a-zA-Z0-9._-]+)*(\?.*)?$/.test(trimmed)) {
+        return trimmed;
+      }
+      if (/^[\w.-]+\.(png|jpe?g|webp|gif|avif|svg)(\?.*)?$/i.test(trimmed)) {
+        return trimmed;
+      }
+      return "";
+    }
+
+    function resolveSkillLabel(row) {
+      if (row.skillMode === "__CUSTOM__") {
+        return (row.skillCustom || "").trim();
+      }
+      if (row.skillMode && row.skillMode.includes("::")) {
+        const parts = row.skillMode.split("::");
+        return (parts.slice(1).join("::") || "").trim();
+      }
+      return (row.skillCustom || "").trim();
+    }
+
+    function isRowFilled(row) {
+      return Boolean(
+        (row.name || "").trim() ||
+        resolveSkillLabel(row) ||
+        (row.link1 || "").trim() ||
+        (row.link2 || "").trim()
+      );
+    }
+
+    function getCardElementByKey(key) {
+      return document.querySelector(`.ascendancy-card[data-asc-key="${CSS.escape(key)}"]`);
+    }
+
+    function getSidebarLinkByKey(key) {
+      return document.querySelector(`.asc-sidebar-link[data-asc-key="${CSS.escape(key)}"]`);
+    }
+
     function rgbToHsl(r, g, b) {
       r /= 255;
       g /= 255;
@@ -1280,6 +1419,7 @@
         }
         h /= 6;
       }
+
       return { h: h * 360, s, l };
     }
 
@@ -1316,952 +1456,506 @@
     }
 
     function rgbToHex(r, g, b) {
-      return (
-        "#" +
-        [r, g, b]
-          .map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0"))
-          .join("")
-      );
+      const toHex = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0");
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
     }
 
     function buildPaletteFromRgb(r, g, b) {
       const hsl = rgbToHsl(r, g, b);
-      const accentSat = hsl.s < 0.08 ? 0.06 : Math.max(0.42, Math.min(0.76, hsl.s * 1.15));
-      const accentLight = Math.max(0.44, Math.min(0.62, hsl.l < 0.25 ? 0.52 : hsl.l));
-      const brightSat = hsl.s < 0.08 ? 0.08 : Math.max(0.48, Math.min(0.85, hsl.s * 1.1));
-      const brightLight = Math.max(0.74, Math.min(0.86, hsl.l + 0.26));
-      const borderLight = Math.max(0.22, Math.min(0.36, accentLight * 0.52));
-
-      const accentRgb = hslToRgb(hsl.h, accentSat, accentLight);
-      const brightRgb = hslToRgb(hsl.h, brightSat, brightLight);
-      const borderRgb = hslToRgb(hsl.h, accentSat, borderLight);
+      const sat = Math.max(0.42, Math.min(0.82, hsl.s * 1.15 + 0.12));
+      const accentRgb = hslToRgb(hsl.h, sat, Math.max(0.42, Math.min(0.58, hsl.l)));
+      const brightRgb = hslToRgb(hsl.h, Math.min(0.88, sat * 0.9), Math.max(0.74, Math.min(0.88, hsl.l + 0.28)));
+      const borderRgb = hslToRgb(hsl.h, Math.min(0.78, sat * 0.85), 0.24);
 
       return {
         accent: rgbToHex(accentRgb.r, accentRgb.g, accentRgb.b),
         bright: rgbToHex(brightRgb.r, brightRgb.g, brightRgb.b),
-        glow: `rgba(${accentRgb.r}, ${accentRgb.g}, ${accentRgb.b}, 0.18)`,
-        tint: `rgba(${accentRgb.r}, ${accentRgb.g}, ${accentRgb.b}, 0.11)`,
-        border: rgbToHex(borderRgb.r, borderRgb.g, borderRgb.b)
+        border: rgbToHex(borderRgb.r, borderRgb.g, borderRgb.b),
+        glow: `rgba(${accentRgb.r}, ${accentRgb.g}, ${accentRgb.b}, 0.20)`,
+        tint: `rgba(${accentRgb.r}, ${accentRgb.g}, ${accentRgb.b}, 0.11)`
       };
     }
 
-    function extractDominantPaletteFromSrc(src) {
-      return new Promise((resolve) => {
-        if (!src) return resolve(null);
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.decoding = "async";
-        img.onload = () => {
-          try {
-            const canvas = document.createElement("canvas");
-            const size = 32; // Fast sampling for instant startup and color extraction
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext("2d");
-            if (!ctx) return resolve(null);
-            ctx.drawImage(img, 0, 0, size, size);
-            const data = ctx.getImageData(0, 0, size, size).data;
+    function extractPaletteFromImageElement(imgEl) {
+      try {
+        if (!imgEl || !imgEl.complete || !imgEl.naturalWidth || !imgEl.naturalHeight) {
+          return null;
+        }
+        const canvas = document.createElement("canvas");
+        const size = 48;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        if (!ctx) return null;
 
-            const buckets = new Array(13).fill(null).map(() => ({
-              count: 0,
-              weight: 0,
-              rSum: 0,
-              gSum: 0,
-              bSum: 0
-            }));
+        ctx.drawImage(imgEl, 0, 0, size, size);
+        const data = ctx.getImageData(0, 0, size, size).data;
 
-            for (let i = 0; i < data.length; i += 4) {
-              const a = data[i + 3];
-              if (a < 128) continue;
-              const r = data[i];
-              const g = data[i + 1];
-              const b = data[i + 2];
-              const hsl = rgbToHsl(r, g, b);
+        const buckets = new Array(36).fill(null).map(() => ({
+          weight: 0,
+          r: 0,
+          g: 0,
+          b: 0
+        }));
 
-              if (hsl.l < 0.08 || hsl.l > 0.94) continue;
+        for (let i = 0; i < data.length; i += 4) {
+          const a = data[i + 3];
+          if (a < 128) continue;
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const hsl = rgbToHsl(r, g, b);
 
-              const isNeutral = hsl.s < 0.14;
-              const bucketIdx = isNeutral ? 12 : Math.floor((((hsl.h % 360) + 360) % 360) / 30) % 12;
+          if (hsl.l < 0.11 || hsl.l > 0.92) continue;
 
-              const chromaFactor = isNeutral ? 0.45 : 0.75 + hsl.s * 1.15;
-              const bucket = buckets[bucketIdx];
-              bucket.count += 1;
-              bucket.weight += chromaFactor;
-              bucket.rSum += r * chromaFactor;
-              bucket.gSum += g * chromaFactor;
-              bucket.bSum += b * chromaFactor;
-            }
+          const chromaBoost = 0.25 + hsl.s * 2.4;
+          const midLightBoost = 1 - Math.abs(hsl.l - 0.5) * 0.7;
+          const weight = chromaBoost * Math.max(0.35, midLightBoost);
 
-            let bestBucket = null;
-            for (const bkt of buckets) {
-              if (bkt.count === 0) continue;
-              if (!bestBucket || bkt.weight > bestBucket.weight) {
-                bestBucket = bkt;
+          const bucketIdx = Math.floor((((hsl.h % 360) + 360) % 360) / 10) % 36;
+          buckets[bucketIdx].weight += weight;
+          buckets[bucketIdx].r += r * weight;
+          buckets[bucketIdx].g += g * weight;
+          buckets[bucketIdx].b += b * weight;
+        }
+
+        let best = null;
+        for (const bkt of buckets) {
+          if (bkt.weight > 0 && (!best || bkt.weight > best.weight)) {
+            best = bkt;
+          }
+        }
+
+        if (!best) return null;
+        return buildPaletteFromRgb(best.r / best.weight, best.g / best.weight, best.b / best.weight);
+      } catch (_err) {
+        return null;
+      }
+    }
+
+    function applyPaletteToCard(cardEl, palette) {
+      if (!cardEl) return;
+      if (palette) {
+        cardEl.style.setProperty("--card-accent", palette.accent);
+        cardEl.style.setProperty("--card-bright", palette.bright);
+        cardEl.style.setProperty("--card-glow", palette.glow);
+        cardEl.style.setProperty("--card-tint", palette.tint);
+        cardEl.style.setProperty("--card-border", palette.border);
+        cardEl.classList.add("has-custom-palette");
+      } else {
+        cardEl.style.removeProperty("--card-accent");
+        cardEl.style.removeProperty("--card-bright");
+        cardEl.style.removeProperty("--card-glow");
+        cardEl.style.removeProperty("--card-tint");
+        cardEl.style.removeProperty("--card-border");
+        cardEl.classList.remove("has-custom-palette");
+      }
+    }
+
+    function applyPaletteToBody(palette, ascKey) {
+      const body = document.body;
+      if (palette) {
+        body.style.setProperty("--theme-accent", palette.accent);
+        body.style.setProperty("--theme-bright", palette.bright);
+        body.style.setProperty("--theme-glow", palette.glow);
+        body.style.setProperty("--theme-tint", palette.tint);
+        body.style.setProperty("--theme-border", palette.border);
+        body.setAttribute("data-active-asc", ascKey || "custom");
+      } else {
+        body.style.removeProperty("--theme-accent");
+        body.style.removeProperty("--theme-bright");
+        body.style.removeProperty("--theme-glow");
+        body.style.removeProperty("--theme-tint");
+        body.style.removeProperty("--theme-border");
+        body.setAttribute("data-active-asc", ascKey || "neutral");
+      }
+    }
+
+    function syncCardVisualArt(key, artSrc) {
+      const cardEl = getCardElementByKey(key);
+      if (!cardEl) return;
+
+      const bgLayer = cardEl.querySelector(".ascendancy-card-bg-layer");
+      const artImg = cardEl.querySelector(".ascendancy-art");
+      const placeholder = cardEl.querySelector(".art-placeholder-label");
+      const badge = cardEl.querySelector(".art-change-badge");
+      const safeSrc = sanitizeUrl(artSrc);
+
+      if (safeSrc) {
+        if (bgLayer) {
+          bgLayer.style.backgroundImage = `url("${escapeAttr(safeSrc)}")`;
+        }
+        cardEl.classList.add("has-bg-art");
+
+        if (artImg) {
+          artImg.onload = () => {
+            const extracted = extractPaletteFromImageElement(artImg);
+            if (extracted) {
+              memoryPalettes[key] = extracted;
+              applyPaletteToCard(cardEl, extracted);
+              if (hoveredOrScrolledAscKey === key) {
+                applyPaletteToBody(extracted, key);
               }
             }
-
-            if (!bestBucket || bestBucket.weight <= 0) return resolve(null);
-
-            const avgR = bestBucket.rSum / bestBucket.weight;
-            const avgG = bestBucket.gSum / bestBucket.weight;
-            const avgB = bestBucket.bSum / bestBucket.weight;
-            resolve(buildPaletteFromRgb(avgR, avgG, avgB));
-          } catch {
-            resolve(null);
-          }
-        };
-        img.onerror = () => resolve(null);
-        img.src = src;
-      });
-    }
-
-    function applyPaletteToSingleCardAndDom(key, pal) {
-      if (pal) {
-        memoryPalettes[key] = pal;
+          };
+          artImg.src = safeSrc;
+          artImg.style.display = "block";
+        }
+        if (placeholder) placeholder.style.display = "none";
+        if (badge) badge.textContent = "Change Art";
       } else {
         delete memoryPalettes[key];
-      }
-      const card = document.getElementById(`asc-${key}`);
-      if (card) {
-        applyCardPaletteToDom(card, key);
-      }
-      if (hoveredOrScrolledAscKey === key) {
-        applyThemeState();
-      }
-    }
-
-    function hydratePalettesInBackground(artMap) {
-      const entries = Object.entries(artMap || {});
-      if (entries.length === 0) return;
-
-      const runNext = async (idx) => {
-        if (idx >= entries.length) return;
-        const [key, src] = entries[idx];
-        if (src && !memoryPalettes[key]) {
-          const pal = await extractDominantPaletteFromSrc(src);
-          applyPaletteToSingleCardAndDom(key, pal);
+        applyPaletteToCard(cardEl, null);
+        if (bgLayer) {
+          bgLayer.style.backgroundImage = "";
         }
-        // Yield slightly to keep initial render & scroll snappy
-        if ("requestIdleCallback" in window) {
-          requestIdleCallback(() => runNext(idx + 1), { timeout: 60 });
-        } else {
-          setTimeout(() => runNext(idx + 1), 8);
+        cardEl.classList.remove("has-bg-art");
+        if (artImg) {
+          artImg.removeAttribute("src");
+          artImg.style.display = "none";
         }
-      };
-
-      runNext(0);
-    }
-
-    function applyCardPaletteToDom(card, cardKey) {
-      const pal = memoryPalettes[cardKey];
-      if (pal) {
-        card.classList.add("has-custom-palette");
-        card.style.setProperty("--card-accent", pal.accent);
-        card.style.setProperty("--card-bright", pal.bright);
-        card.style.setProperty("--card-glow", pal.glow);
-        card.style.setProperty("--card-tint", pal.tint);
-        card.style.setProperty("--card-border", pal.border);
-      } else {
-        card.classList.remove("has-custom-palette");
-        card.style.removeProperty("--card-accent");
-        card.style.removeProperty("--card-bright");
-        card.style.removeProperty("--card-glow");
-        card.style.removeProperty("--card-tint");
-        card.style.removeProperty("--card-border");
+        if (placeholder) placeholder.style.display = "flex";
+        if (badge) badge.textContent = "Import Art";
       }
     }
 
-    function applyThemeState() {
-      const effectiveAsc = hoveredOrScrolledAscKey || "neutral";
-      document.body.setAttribute("data-active-asc", effectiveAsc);
+    function setActiveAscendancyTheme(key) {
+      const targetKey = key || "";
+      hoveredOrScrolledAscKey = targetKey;
 
-      const customPal = effectiveAsc !== "neutral" ? memoryPalettes[effectiveAsc] : null;
-      if (customPal) {
-        document.body.style.setProperty("--theme-accent", customPal.accent);
-        document.body.style.setProperty("--theme-bright", customPal.bright);
-        document.body.style.setProperty("--theme-glow", customPal.glow);
-        document.body.style.setProperty("--theme-tint", customPal.tint);
-        document.body.style.setProperty("--theme-border", customPal.border);
-      } else {
-        document.body.style.removeProperty("--theme-accent");
-        document.body.style.removeProperty("--theme-bright");
-        document.body.style.removeProperty("--theme-glow");
-        document.body.style.removeProperty("--theme-tint");
-        document.body.style.removeProperty("--theme-border");
-      }
-
-      document.querySelectorAll(".ascendancy-card").forEach((card) => {
-        const cardKey = card.getAttribute("data-asc-key") || "";
-        card.classList.toggle("is-focused", effectiveAsc === cardKey);
+      document.querySelectorAll(".ascendancy-card.is-focused").forEach((el) => {
+        el.classList.remove("is-focused");
+      });
+      document.querySelectorAll(".asc-sidebar-link.is-active").forEach((el) => {
+        el.classList.remove("is-active");
       });
 
-      document.querySelectorAll(".asc-sidebar-link").forEach((link) => {
-        const linkKey = link.getAttribute("data-asc-key") || "";
-        link.classList.toggle("is-active", effectiveAsc === linkKey);
-      });
-    }
-
-    function populateAscendancySidebar() {
-      const sidebar = document.getElementById("asc-sidebar");
-      if (!sidebar) return;
-      const frag = document.createDocumentFragment();
-
-      POE2_CLASSES.forEach((cls) => {
-        const group = document.createElement("div");
-        group.className = "asc-sidebar-group";
-
-        const classLabel = document.createElement("div");
-        classLabel.className = "asc-sidebar-class";
-        classLabel.textContent = cls.name;
-        group.appendChild(classLabel);
-
-        const list = document.createElement("ul");
-        list.className = "asc-sidebar-list";
-
-        cls.ascendancies.forEach((asc) => {
-          const key = `${cls.id}__${asc.name}`;
-          const li = document.createElement("li");
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "asc-sidebar-link";
-          btn.setAttribute("data-asc-key", key);
-          btn.textContent = asc.name;
-          btn.addEventListener("click", () => {
-            jumpToAscendancy(key);
-          });
-          li.appendChild(btn);
-          list.appendChild(li);
-        });
-
-        group.appendChild(list);
-        frag.appendChild(group);
-      });
-
-      sidebar.replaceChildren(frag);
-    }
-
-    function populateAscendancyPicker() {
-      const picker = document.getElementById("asc-picker");
-      picker.innerHTML = `<option value="">-- Jump to Ascendancy --</option>`;
-      const frag = document.createDocumentFragment();
-      POE2_CLASSES.forEach((cls) => {
-        cls.ascendancies.forEach((asc) => {
-          const key = `${cls.id}__${asc.name}`;
-          const opt = document.createElement("option");
-          opt.value = key;
-          opt.textContent = `${asc.name} (${cls.name})`;
-          frag.appendChild(opt);
-        });
-      });
-      picker.appendChild(frag);
-    }
-
-    let activeScrollAnimId = 0;
-    let isProgrammaticScrolling = false;
-    let programmaticScrollUnlockTimer = 0;
-
-    function easeInOutCubic(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
-
-    function getTargetScrollY(target, stickyOffset) {
-      const currentY = window.scrollY || window.pageYOffset || 0;
-      const rect = target.getBoundingClientRect();
-      const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      return Math.max(0, Math.min(maxScrollY, currentY + rect.top - stickyOffset));
-    }
-
-    function jumpToAscendancy(key) {
-      if (!key) return;
-      const target = document.getElementById(`asc-${key}`);
-      if (!target) return;
-
-      if (activeScrollAnimId) {
-        cancelAnimationFrame(activeScrollAnimId);
-        activeScrollAnimId = 0;
-      }
-      clearTimeout(programmaticScrollUnlockTimer);
-
-      hoveredOrScrolledAscKey = key;
-      isProgrammaticScrolling = true;
-      applyThemeState();
-
-      const toolbar = document.querySelector(".toolbar");
-      const stickyOffset = toolbar && getComputedStyle(toolbar).display !== "none"
-        ? toolbar.getBoundingClientRect().height + 18
-        : 24;
-
-      const startY = window.scrollY || window.pageYOffset || 0;
-      const initialDestY = getTargetScrollY(target, stickyOffset);
-      const initialDelta = Math.abs(initialDestY - startY);
-
-      if (initialDelta < 2) {
-        window.scrollTo(0, initialDestY);
-        isProgrammaticScrolling = false;
+      if (!targetKey) {
+        applyPaletteToBody(null, "neutral");
         return;
       }
 
-      const duration = Math.min(540, Math.max(260, initialDelta * 0.11));
-      const startTime = performance.now();
-      let lastAppliedY = startY;
+      const cardEl = getCardElementByKey(targetKey);
+      if (cardEl) {
+        cardEl.classList.add("is-focused");
+      }
+
+      const sidebarLink = getSidebarLinkByKey(targetKey);
+      if (sidebarLink) {
+        sidebarLink.classList.add("is-active");
+      }
+
+      if (memoryPalettes[targetKey]) {
+        applyPaletteToBody(memoryPalettes[targetKey], targetKey);
+      } else {
+        applyPaletteToBody(null, targetKey);
+      }
+    }
+
+    function smoothScrollToElement(targetEl, duration = 680) {
+      if (!targetEl) return;
+      const rect = targetEl.getBoundingClientRect();
+      const scrollMarginTop = parseFloat(getComputedStyle(targetEl).scrollMarginTop) || 72;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const targetY = Math.max(0, Math.min(maxScroll, rect.top + window.scrollY - scrollMarginTop));
+      const startY = window.scrollY;
+      const distance = targetY - startY;
+
+      if (Math.abs(distance) < 2) return;
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReducedMotion || duration <= 0) {
+        window.scrollTo(0, targetY);
+        return;
+      }
+
+      let startTime = null;
+      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
       function step(now) {
+        if (startTime === null) startTime = now;
         const elapsed = now - startTime;
         const progress = Math.min(1, elapsed / duration);
-        const eased = easeInOutCubic(progress);
-
-        // Track currentDestY smoothly along the easing curve without dividing by eased
-        const currentDestY = getTargetScrollY(target, stickyOffset);
-        const idealY = startY + (currentDestY - startY) * eased;
-
-        // If user manually scrolled during animation, yield gracefully
-        const actualY = window.scrollY || window.pageYOffset || 0;
-        if (Math.abs(actualY - lastAppliedY) > 18) {
-          activeScrollAnimId = 0;
-          isProgrammaticScrolling = false;
-          return;
-        }
-
-        const nextY = progress < 1 ? idealY : currentDestY;
-        window.scrollTo(0, nextY);
-        lastAppliedY = nextY;
-
+        window.scrollTo(0, startY + distance * easeInOutCubic(progress));
         if (progress < 1) {
-          activeScrollAnimId = requestAnimationFrame(step);
-        } else {
-          activeScrollAnimId = 0;
-          programmaticScrollUnlockTimer = setTimeout(() => {
-            isProgrammaticScrolling = false;
-          }, 80);
+          requestAnimationFrame(step);
         }
       }
 
-      activeScrollAnimId = requestAnimationFrame(step);
+      requestAnimationFrame(step);
     }
 
-    let cachedState = null;
-
-    function loadSavedState() {
-      if (cachedState) return cachedState;
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          cachedState = { builds: {}, artByAsc: {} };
-          return cachedState;
-        }
-        const parsed = JSON.parse(raw);
-        cachedState = {
-          builds: parsed && parsed.builds && typeof parsed.builds === "object" ? parsed.builds : {},
-          artByAsc: parsed && parsed.artByAsc && typeof parsed.artByAsc === "object" ? parsed.artByAsc : {}
-        };
-        return cachedState;
-      } catch {
-        cachedState = { builds: {}, artByAsc: {} };
-        return cachedState;
+    function focusAndScrollToAscendancy(key) {
+      if (!key) return;
+      setActiveAscendancyTheme(key);
+      const cardEl = getCardElementByKey(key);
+      if (cardEl) {
+        smoothScrollToElement(cardEl, 680);
       }
     }
 
-    function saveState(state) {
-      cachedState = state;
-      const lightArtByAsc = {};
-      if (state.artByAsc && typeof state.artByAsc === "object") {
-        Object.keys(state.artByAsc).forEach((k) => {
-          const val = state.artByAsc[k];
-          if (typeof val === "string" && val.length < 250000) {
-            lightArtByAsc[k] = val;
-          }
-        });
-      }
-      const compactPayload = {
-        builds: state.builds || {},
-        artByAsc: lightArtByAsc
-      };
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(compactPayload));
-        return true;
-      } catch {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ builds: state.builds || {}, artByAsc: {} }));
-        } catch {
-          // Ignore quota exceeded
-        }
-        return false;
-      }
+    function renderSkillOptions(selectedMode) {
+      const attackOpts = POE2_SKILL_GROUPS.attack
+        .map((skill) => {
+          const val = `attack::${skill}`;
+          const sel = selectedMode === val ? " selected" : "";
+          return `<option value="${escapeAttr(val)}"${sel}>${escapeHtml(skill)}</option>`;
+        })
+        .join("");
+
+      const spellOpts = POE2_SKILL_GROUPS.spell
+        .map((skill) => {
+          const val = `spell::${skill}`;
+          const sel = selectedMode === val ? " selected" : "";
+          return `<option value="${escapeAttr(val)}"${sel}>${escapeHtml(skill)}</option>`;
+        })
+        .join("");
+
+      const customSel = selectedMode === "__CUSTOM__" ? " selected" : "";
+
+      return `
+        <option value="">-- Select Skill --</option>
+        <optgroup label="Attack Skills">${attackOpts}</optgroup>
+        <optgroup label="Spell Skills">${spellOpts}</optgroup>
+        <option value="__CUSTOM__"${customSel}>Custom / Other...</option>
+      `;
     }
 
-    function getResolvedArtUrl(cardKey, defaultUrl, artByAsc) {
-      if (memoryArtUrls[cardKey]) {
-        return memoryArtUrls[cardKey];
-      }
-      if (artByAsc && typeof artByAsc[cardKey] === "string" && artByAsc[cardKey].trim() !== "") {
-        return artByAsc[cardKey].trim();
-      }
-      return (defaultUrl || "").trim();
-    }
-
-    function applyCardBackgroundToDom(card, artUrl) {
-      const bgLayer = card.querySelector(".ascendancy-card-bg-layer");
-      const cleanUrl = (artUrl || "").trim();
-      if (cleanUrl && bgLayer) {
-        card.classList.add("has-bg-art");
-        bgLayer.style.backgroundImage = `url("${cleanUrl.replace(/"/g, "%22")}")`;
-      } else {
-        card.classList.remove("has-bg-art");
-        if (bgLayer) bgLayer.style.backgroundImage = "";
-      }
-    }
-
-    function resolveSkillLabel(rowData) {
-      if (!rowData) return "";
-      if (rowData.skillMode === "__CUSTOM__") {
-        return (rowData.skillCustom || "").trim();
-      }
-      const val = (rowData.skillMode || "").trim();
-      if (val.startsWith("attack::") || val.startsWith("spell::")) {
-        return val.split("::")[1] || "";
-      }
-      return val;
-    }
-
-    function resolveSkillTag(rowData) {
-      if (!rowData || !rowData.skillMode) return "";
-      if (rowData.skillMode.startsWith("attack::")) return "Attack";
-      if (rowData.skillMode.startsWith("spell::")) return "Spell";
-      return "";
-    }
-
-    function isRowFilled(rowData) {
-      if (!rowData) return false;
-      const name = (rowData.name || "").trim();
-      const skill = resolveSkillLabel(rowData);
-      const l1 = (rowData.link1 || "").trim();
-      const l2 = (rowData.link2 || "").trim();
-      return Boolean(name || skill || l1 || l2);
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderLinkCell(url, label) {
-      const clean = (url || "").trim();
-      if (!clean) {
+    function renderLinkCell(rawUrl, fallbackLabel) {
+      const safe = sanitizeUrl(rawUrl);
+      if (!safe) {
         return `<span class="empty-cell">—</span>`;
       }
-      const safeHref = /^(https?:\/\/)/i.test(clean) ? clean : "#";
-      const escaped = escapeHtml(clean);
-      return `<a class="build-link" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">${label}</a> <span style="color: var(--text-secondary); font-size: 0.78rem;">(${escaped})</span>`;
+      return `<a class="build-link" href="${escapeAttr(safe)}" target="_blank" rel="noopener noreferrer">${escapeHtml(fallbackLabel)}</a>`;
     }
 
-    function buildSkillSelect(selectedValue, customValue) {
-      const wrapper = document.createElement("div");
-
-      const select = document.createElement("select");
-      select.className = "cell-select";
-      select.setAttribute("aria-label", "Main Skill");
-
-      const defaultOpt = document.createElement("option");
-      defaultOpt.value = "";
-      defaultOpt.textContent = "-- Select Main Skill --";
-      select.appendChild(defaultOpt);
-
-      const attackGroup = document.createElement("optgroup");
-      attackGroup.label = "Tag: Attack";
-      POE2_SKILL_GROUPS.attack.forEach((skill) => {
-        const opt = document.createElement("option");
-        opt.value = `attack::${skill}`;
-        opt.textContent = `[Attack] ${skill}`;
-        if (selectedValue === `attack::${skill}`) opt.selected = true;
-        attackGroup.appendChild(opt);
-      });
-      select.appendChild(attackGroup);
-
-      const spellGroup = document.createElement("optgroup");
-      spellGroup.label = "Tag: Spell";
-      POE2_SKILL_GROUPS.spell.forEach((skill) => {
-        const opt = document.createElement("option");
-        opt.value = `spell::${skill}`;
-        opt.textContent = `[Spell] ${skill}`;
-        if (selectedValue === `spell::${skill}`) opt.selected = true;
-        spellGroup.appendChild(opt);
-      });
-      select.appendChild(spellGroup);
-
-      const customOpt = document.createElement("option");
-      customOpt.value = "__CUSTOM__";
-      customOpt.textContent = "Other skill (custom input)...";
-      if (selectedValue === "__CUSTOM__") customOpt.selected = true;
-      select.appendChild(customOpt);
-
-      const customInput = document.createElement("input");
-      customInput.type = "text";
-      customInput.className = "cell-input custom-skill-input";
-      customInput.placeholder = "Enter main skill name...";
-      customInput.value = customValue || "";
-      customInput.style.display = selectedValue === "__CUSTOM__" ? "block" : "none";
-
-      select.addEventListener("change", () => {
-        customInput.style.display = select.value === "__CUSTOM__" ? "block" : "none";
-        if (select.value !== "__CUSTOM__") {
-          customInput.value = "";
-        }
-      });
-
-      wrapper.appendChild(select);
-      wrapper.appendChild(customInput);
-
-      return { wrapper, select, customInput };
-    }
-
-    function createEditableBuildRow(rowIndex, rowData = {}, onChange) {
-      const tr = document.createElement("tr");
-
-      const tdName = document.createElement("td");
-      const nameInput = document.createElement("input");
-      nameInput.type = "text";
-      nameInput.className = "cell-input";
-      nameInput.placeholder = `Build Name #${rowIndex + 1}`;
-      nameInput.value = rowData.name || "";
-      nameInput.setAttribute("aria-label", "Build Name");
-      tdName.appendChild(nameInput);
-
-      const tdSkill = document.createElement("td");
-      const { wrapper: skillWrapper, select: skillSelect, customInput: skillCustom } = buildSkillSelect(
-        rowData.skillMode || "",
-        rowData.skillCustom || ""
-      );
-      tdSkill.appendChild(skillWrapper);
-
-      const tdLink1 = document.createElement("td");
-      const link1Input = document.createElement("input");
-      link1Input.type = "url";
-      link1Input.className = "cell-input";
-      link1Input.placeholder = "https://... (Link 1: PoB / Planner / Guide)";
-      link1Input.value = rowData.link1 || "";
-      link1Input.setAttribute("aria-label", "Link 1");
-      tdLink1.appendChild(link1Input);
-
-      const tdLink2 = document.createElement("td");
-      const link2Input = document.createElement("input");
-      link2Input.type = "url";
-      link2Input.className = "cell-input";
-      link2Input.placeholder = "https://... (Link 2: Video / Forum / Filter)";
-      link2Input.value = rowData.link2 || "";
-      link2Input.setAttribute("aria-label", "Link 2");
-      tdLink2.appendChild(link2Input);
-
-      const emitChange = () => {
-        onChange({
-          name: nameInput.value,
-          skillMode: skillSelect.value,
-          skillCustom: skillCustom.value,
-          link1: link1Input.value,
-          link2: link2Input.value
-        });
-      };
-
-      [nameInput, skillSelect, skillCustom, link1Input, link2Input].forEach((el) => {
-        el.addEventListener("input", emitChange);
-        el.addEventListener("change", emitChange);
-      });
-
-      tr.appendChild(tdName);
-      tr.appendChild(tdSkill);
-      tr.appendChild(tdLink1);
-      tr.appendChild(tdLink2);
-
-      return tr;
-    }
-
-    function createReadOnlyBuildRow(rowData) {
-      const tr = document.createElement("tr");
-      const buildName = (rowData.name || "").trim();
-      const skillName = resolveSkillLabel(rowData);
-      const skillTag = resolveSkillTag(rowData);
-
-      tr.innerHTML = `
-        <td>${buildName ? `<strong>${escapeHtml(buildName)}</strong>` : `<span class="empty-cell">Untitled</span>`}</td>
-        <td>${
-          skillName
-            ? `${escapeHtml(skillName)}${skillTag ? ` <span style="color: var(--text-secondary); font-size: 0.78rem;">[${escapeHtml(skillTag)}]</span>` : ""}`
-            : `<span class="empty-cell">—</span>`
-        }</td>
-        <td>${renderLinkCell(rowData.link1, "Link 1")}</td>
-        <td>${renderLinkCell(rowData.link2, "Link 2")}</td>
-      `;
-      return tr;
-    }
-
-    function updateHeaderAndToolbar() {
-      const subtitle = document.getElementById("hero-subtitle");
-      const toggleBtn = document.getElementById("toggle-mode-btn");
-
-      document.body.classList.toggle("visitor-mode", isDisplayOnlyMode);
-
-      if (subtitle) {
-        subtitle.textContent = "";
-      }
-
-      if (isDisplayOnlyMode) {
-        toggleBtn.textContent = "Display Builds (Visitor)";
-        toggleBtn.classList.add("active");
-      } else {
-        toggleBtn.textContent = "Editor Mode (Active)";
-        toggleBtn.classList.remove("active");
-      }
-    }
-
-    let ascObserver = null;
-
-    function attachAscendancyObservers() {
-      if (ascObserver) {
-        ascObserver.disconnect();
-      }
-
-      const cards = Array.from(document.querySelectorAll(".ascendancy-card"));
-
-      cards.forEach((card) => {
-        const key = card.getAttribute("data-asc-key") || "";
-        card.addEventListener("mouseenter", () => {
-          hoveredOrScrolledAscKey = key;
-          applyThemeState();
-        });
-        card.addEventListener("mouseleave", () => {
-          if (hoveredOrScrolledAscKey === key) {
-            hoveredOrScrolledAscKey = "";
-            applyThemeState();
-          }
-        });
-      });
-
-      ascObserver = new IntersectionObserver(
-        (entries) => {
-          if (isProgrammaticScrolling) return;
-          const hero = document.getElementById("top-hero");
-          const heroVisible = hero ? hero.getBoundingClientRect().bottom > 80 : false;
-          if (heroVisible) {
-            hoveredOrScrolledAscKey = "";
-            applyThemeState();
-            return;
-          }
-
-          const visibleEntries = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-          if (visibleEntries.length > 0) {
-            hoveredOrScrolledAscKey = visibleEntries[0].target.getAttribute("data-asc-key") || "";
-            applyThemeState();
-          }
-        },
-        {
-          threshold: [0.2, 0.45, 0.7],
-          rootMargin: "-10% 0px -35% 0px"
-        }
-      );
-
-      cards.forEach((card) => ascObserver.observe(card));
-    }
-
-    function renderIndex() {
-      updateHeaderAndToolbar();
-      const root = document.getElementById("index-root");
-      const state = loadSavedState();
-      const mainFragment = document.createDocumentFragment();
-      let stateMutated = false;
-
-      POE2_CLASSES.forEach((cls) => {
-        const section = document.createElement("section");
-        section.className = "class-section";
-        section.id = cls.id;
-
-        section.innerHTML = `
-          <div class="class-header">
-            <h2 class="class-title">${cls.name}</h2>
-            <span class="class-meta">${cls.role}</span>
-          </div>
-          <div class="ascendancies-grid"></div>
+    function renderRowHtml(key, rowIndex, row, displayOnly) {
+      if (displayOnly) {
+        const skillLabel = resolveSkillLabel(row);
+        return `
+          <tr data-row-index="${rowIndex}">
+            <td>${row.name.trim() ? escapeHtml(row.name.trim()) : `<span class="empty-cell">—</span>`}</td>
+            <td>${skillLabel ? escapeHtml(skillLabel) : `<span class="empty-cell">—</span>`}</td>
+            <td>${renderLinkCell(row.link1, "Build Link")}</td>
+            <td>${renderLinkCell(row.link2, "Guide / Planner")}</td>
+          </tr>
         `;
+      }
 
-        const grid = section.querySelector(".ascendancies-grid");
-        const gridFragment = document.createDocumentFragment();
+      const showCustomInput = row.skillMode === "__CUSTOM__";
+      return `
+        <tr data-row-index="${rowIndex}">
+          <td>
+            <input
+              type="text"
+              class="cell-input"
+              data-field="name"
+              value="${escapeAttr(row.name)}"
+              placeholder="Build name..."
+              aria-label="Build name"
+            />
+          </td>
+          <td>
+            <select class="cell-select" data-field="skillMode" aria-label="Main skill">
+              ${renderSkillOptions(row.skillMode)}
+            </select>
+            <input
+              type="text"
+              class="cell-input custom-skill-input"
+              data-field="skillCustom"
+              value="${escapeAttr(row.skillCustom)}"
+              placeholder="Type custom skill..."
+              aria-label="Custom skill name"
+              style="${showCustomInput ? "" : "display:none;"}"
+            />
+          </td>
+          <td>
+            <input
+              type="url"
+              class="cell-input"
+              data-field="link1"
+              value="${escapeAttr(row.link1)}"
+              placeholder="https://..."
+              aria-label="Build link 1"
+            />
+          </td>
+          <td>
+            <input
+              type="url"
+              class="cell-input"
+              data-field="link2"
+              value="${escapeAttr(row.link2)}"
+              placeholder="https://..."
+              aria-label="Build link 2"
+            />
+          </td>
+        </tr>
+      `;
+    }
 
-        cls.ascendancies.forEach((asc) => {
-          const cardKey = `${cls.id}__${asc.name}`;
-          let existingRows = state.builds[cardKey];
-          if (!Array.isArray(existingRows) || existingRows.length === 0) {
-            existingRows = Array.from({ length: INITIAL_ROWS_PER_ASCENDANCY }, () => ({}));
-            state.builds[cardKey] = existingRows;
-            stateMutated = true;
-          }
+    function renderAscendancyCardHtml(classObj, asc, displayOnly) {
+      const key = ascKey(classObj.id, asc.name);
+      const domId = ascDomId(classObj.id, asc.name);
+      const allRows = appState.buildsByAsc[key] || [makeEmptyRow()];
+      const rowsToRender = displayOnly ? allRows.filter(isRowFilled) : allRows;
+      const artSrc = sanitizeUrl(memoryArtUrls[key] || asc.artUrl || "");
+      const hasArt = Boolean(artSrc);
+      const palette = memoryPalettes[key];
 
-          const resolvedArt = getResolvedArtUrl(cardKey, asc.artUrl, state.artByAsc);
-          const hasArt = Boolean(resolvedArt);
+      const styleVars = palette
+        ? `--card-accent:${palette.accent};--card-bright:${palette.bright};--card-glow:${palette.glow};--card-tint:${palette.tint};--card-border:${palette.border};`
+        : "";
 
-          const card = document.createElement("article");
-          card.className = "ascendancy-card";
-          card.id = `asc-${cardKey}`;
-          card.setAttribute("data-asc-key", cardKey);
+      const cardClasses = [
+        "ascendancy-card",
+        hasArt ? "has-bg-art" : "",
+        palette ? "has-custom-palette" : "",
+        hoveredOrScrolledAscKey === key ? "is-focused" : ""
+      ].filter(Boolean).join(" ");
 
-          card.innerHTML = `
-            <div class="ascendancy-card-bg-layer" aria-hidden="true"></div>
-            <div class="ascendancy-card-scrim" aria-hidden="true"></div>
-            <div class="ascendancy-top">
-              <div class="ascendancy-art-box" title="${isDisplayOnlyMode ? `${asc.name} illustration` : "Click to choose artwork from your files"}">
-                ${
-                  hasArt
-                    ? `<img class="ascendancy-art" src="${escapeHtml(resolvedArt)}" alt="${escapeHtml(asc.name)} illustration" decoding="async" />`
-                    : `<div class="art-placeholder-label">
-                        <strong>${escapeHtml(asc.name)}</strong>
-                        <span>Click to choose image file</span>
-                      </div>`
-                }
-                <span class="art-change-badge">${hasArt ? "Change Image" : "Browse File"}</span>
-              </div>
-              <div class="ascendancy-info">
-                <h3 class="ascendancy-name">${escapeHtml(asc.name)}</h3>
-                <p class="ascendancy-desc">${escapeHtml(asc.desc)}</p>
-              </div>
-            </div>
-            <div class="table-wrap"></div>
-          `;
+      const bgStyle = hasArt ? `background-image: url(&quot;${escapeAttr(artSrc)}&quot;);` : "";
 
-          applyCardBackgroundToDom(card, resolvedArt);
-          applyCardPaletteToDom(card, cardKey);
+      let bodyContent = "";
+      if (displayOnly && rowsToRender.length === 0) {
+        bodyContent = `<div class="empty-builds-msg">No builds listed yet for ${escapeHtml(asc.name)}.</div>`;
+      } else {
+        const trHtml = rowsToRender
+          .map((row, idx) => renderRowHtml(key, idx, row, displayOnly))
+          .join("");
 
-          const artBox = card.querySelector(".ascendancy-art-box");
-          artBox.addEventListener("click", () => {
-            if (isDisplayOnlyMode) return;
-            pendingUploadAscKey = cardKey;
-            const fileInput = document.getElementById("art-file-input");
-            fileInput.value = "";
-            fileInput.click();
-          });
-
-          const tableWrap = card.querySelector(".table-wrap");
-
-          if (isDisplayOnlyMode) {
-            const filledRows = existingRows.filter(isRowFilled);
-            if (filledRows.length === 0) {
-              tableWrap.innerHTML = `<p class="empty-builds-msg">No builds listed for this ascendancy yet.</p>`;
-            } else {
-              const table = document.createElement("table");
-              table.innerHTML = `
-                <thead>
-                  <tr>
-                    <th style="width: 26%;">Build Name</th>
-                    <th style="width: 24%;">Main Skill</th>
-                    <th style="width: 25%;">Link 1</th>
-                    <th style="width: 25%;">Link 2</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              `;
-              const tbody = table.querySelector("tbody");
-              const rowsFrag = document.createDocumentFragment();
-              filledRows.forEach((r) => rowsFrag.appendChild(createReadOnlyBuildRow(r)));
-              tbody.appendChild(rowsFrag);
-              tableWrap.appendChild(table);
-            }
-          } else {
-            const table = document.createElement("table");
-            table.innerHTML = `
+        bodyContent = `
+          <div class="table-wrap">
+            <table>
               <thead>
                 <tr>
-                  <th style="width: 26%;">Build Name</th>
+                  <th style="width: 24%;">Build Name</th>
                   <th style="width: 26%;">Main Skill</th>
-                  <th style="width: 24%;">Link 1</th>
-                  <th style="width: 24%;">Link 2</th>
+                  <th style="width: 25%;">Build Link</th>
+                  <th style="width: 25%;">Guide / Planner</th>
                 </tr>
               </thead>
-              <tbody></tbody>
-            `;
-            const tbody = table.querySelector("tbody");
-            const rowsFrag = document.createDocumentFragment();
-
-            existingRows.forEach((rowData, idx) => {
-              const tr = createEditableBuildRow(idx, rowData, (updatedRow) => {
-                state.builds[cardKey][idx] = updatedRow;
-                saveState(state);
-              });
-              rowsFrag.appendChild(tr);
-            });
-            tbody.appendChild(rowsFrag);
-
-            const actions = document.createElement("div");
-            actions.className = "row-actions";
-            const addBtn = document.createElement("button");
-            addBtn.type = "button";
-            addBtn.className = "btn-add";
-            addBtn.textContent = "+ Add Build";
-            addBtn.addEventListener("click", () => {
-              const nextIdx = state.builds[cardKey].length;
-              const newRowData = {};
-              state.builds[cardKey].push(newRowData);
-              const tr = createEditableBuildRow(nextIdx, newRowData, (updatedRow) => {
-                state.builds[cardKey][nextIdx] = updatedRow;
-                saveState(state);
-              });
-              tbody.appendChild(tr);
-              saveState(state);
-            });
-            actions.appendChild(addBtn);
-
-            tableWrap.appendChild(table);
-            card.appendChild(actions);
-          }
-
-          gridFragment.appendChild(card);
-        });
-
-        grid.appendChild(gridFragment);
-        mainFragment.appendChild(section);
-      });
-
-      root.replaceChildren(mainFragment);
-
-      if (stateMutated) {
-        saveState(state);
-      }
-      attachAscendancyObservers();
-      applyThemeState();
-    }
-
-    function readImageAsDataUrl(src) {
-      return new Promise((resolve) => {
-        if (!src) return resolve("");
-        const trimmed = String(src).trim();
-        if (/^data:/i.test(trimmed)) return resolve(trimmed);
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => {
-          try {
-            const canvas = document.createElement("canvas");
-            canvas.width = img.naturalWidth || img.width;
-            canvas.height = img.naturalHeight || img.height;
-            const ctx = canvas.getContext("2d");
-            if (!ctx || !canvas.width || !canvas.height) return resolve(trimmed);
-            ctx.drawImage(img, 0, 0);
-            resolve(canvas.toDataURL("image/jpeg", 0.9));
-          } catch {
-            resolve(trimmed);
-          }
-        };
-        img.onerror = () => resolve(trimmed);
-        img.src = trimmed;
-      });
-    }
-
-    async function buildEmbeddedArtMap(state) {
-      const embeddedMap = {};
-      for (const cls of POE2_CLASSES) {
-        for (const asc of cls.ascendancies) {
-          const key = `${cls.id}__${asc.name}`;
-          const url = getResolvedArtUrl(key, asc.artUrl, state.artByAsc);
-          if (url) {
-            embeddedMap[key] = await readImageAsDataUrl(url);
-          }
-        }
-      }
-      return embeddedMap;
-    }
-
-    async function buildStandaloneVisitorHtml() {
-      const state = loadSavedState();
-      const persistedArt = await idbGetAllArt();
-      Object.assign(memoryArtUrls, persistedArt);
-
-      for (const cls of POE2_CLASSES) {
-        for (const asc of cls.ascendancies) {
-          const key = `${cls.id}__${asc.name}`;
-          const artUrl = getResolvedArtUrl(key, asc.artUrl, state.artByAsc);
-          if (artUrl && !memoryPalettes[key]) {
-            const extractedPal = await extractDominantPaletteFromSrc(artUrl);
-            if (extractedPal) {
-              memoryPalettes[key] = extractedPal;
-            }
-          }
-        }
+              <tbody>${trHtml}</tbody>
+            </table>
+          </div>
+        `;
       }
 
-      const embeddedArt = await buildEmbeddedArtMap(state);
-      const styleBlock = document.querySelector("style") ? document.querySelector("style").outerHTML : "";
+      const addBtnHtml = displayOnly
+        ? ""
+        : `
+          <div class="row-actions">
+            <button type="button" class="btn-add" data-action="add-row">+ Add Build Row</button>
+          </div>
+        `;
 
-      const sectionsHtml = POE2_CLASSES.map((cls) => {
-        const cardsHtml = cls.ascendancies.map((asc) => {
-          const cardKey = `${cls.id}__${asc.name}`;
-          const artSrc = embeddedArt[cardKey] || "";
-          const hasArt = Boolean(artSrc);
-          const pal = memoryPalettes[cardKey];
-
-          const cardStyleAttr = pal
-            ? ` style="--card-accent: ${pal.accent}; --card-bright: ${pal.bright}; --card-glow: ${pal.glow}; --card-tint: ${pal.tint}; --card-border: ${pal.border};"`
-            : "";
-          const bgLayerStyle = hasArt
-            ? ` style="background-image: url('${escapeHtml(artSrc)}');"`
-            : "";
-
-          const rows = Array.isArray(state.builds[cardKey]) ? state.builds[cardKey].filter(isRowFilled) : [];
-          let tableHtml = `<p class="empty-builds-msg">No builds listed for this ascendancy yet.</p>`;
-
-          if (rows.length > 0) {
-            const bodyRows = rows.map((r) => {
-              const bName = (r.name || "").trim();
-              const sName = resolveSkillLabel(r);
-              const sTag = resolveSkillTag(r);
-              return `
-                <tr>
-                  <td>${bName ? `<strong>${escapeHtml(bName)}</strong>` : `<span class="empty-cell">Untitled</span>`}</td>
-                  <td>${
-                    sName
-                      ? `${escapeHtml(sName)}${sTag ? ` <span style="color: var(--text-secondary); font-size: 0.78rem;">[${escapeHtml(sTag)}]</span>` : ""}`
-                      : `<span class="empty-cell">—</span>`
-                  }</td>
-                  <td>${renderLinkCell(r.link1, "Link 1")}</td>
-                  <td>${renderLinkCell(r.link2, "Link 2")}</td>
-                </tr>
-              `;
-            }).join("");
-
-            tableHtml = `
-              <table>
-                <thead>
-                  <tr>
-                    <th style="width: 26%;">Build Name</th>
-                    <th style="width: 24%;">Main Skill</th>
-                    <th style="width: 25%;">Link 1</th>
-                    <th style="width: 25%;">Link 2</th>
-                  </tr>
-                </thead>
-                <tbody>${bodyRows}</tbody>
-              </table>
-            `;
-          }
-
-          return `
-            <article class="ascendancy-card${hasArt ? " has-bg-art" : ""}${pal ? " has-custom-palette" : ""}" id="asc-${escapeHtml(cardKey)}" data-asc-key="${escapeHtml(cardKey)}"${cardStyleAttr}>
-              <div class="ascendancy-card-bg-layer" aria-hidden="true"${bgLayerStyle}></div>
-              <div class="ascendancy-card-scrim" aria-hidden="true"></div>
-              <div class="ascendancy-top">
-                <div class="ascendancy-art-box">
-                  ${hasArt ? `<img class="ascendancy-art" src="${escapeHtml(artSrc)}" alt="${escapeHtml(asc.name)} illustration" />` : ""}
-                </div>
-                <div class="ascendancy-info">
-                  <h3 class="ascendancy-name">${escapeHtml(asc.name)}</h3>
-                  <p class="ascendancy-desc">${escapeHtml(asc.desc)}</p>
-                </div>
+      return `
+        <article class="${cardClasses}" id="${escapeAttr(domId)}" data-asc-key="${escapeAttr(key)}"${styleVars ? ` style="${escapeAttr(styleVars)}"` : ""}>
+          <div class="ascendancy-card-bg-layer" aria-hidden="true"${bgStyle ? ` style="${bgStyle}"` : ""}></div>
+          <div class="ascendancy-card-scrim" aria-hidden="true"></div>
+          <div class="ascendancy-top">
+            <div class="ascendancy-art-box" data-action="pick-art" title="Click to import ascendancy artwork">
+              <img
+                class="ascendancy-art"
+                alt="${escapeAttr(asc.name)} artwork"
+                loading="lazy"
+                decoding="async"
+                ${hasArt ? `src="${escapeAttr(artSrc)}"` : `style="display:none;"`}
+              />
+              <div class="art-placeholder-label" style="${hasArt ? "display:none;" : ""}">
+                <strong>${escapeHtml(asc.name)} Art</strong>
+                <span>${escapeHtml(asc.artTone)}</span>
               </div>
-              <div class="table-wrap">${tableHtml}</div>
-            </article>
-          `;
-        }).join("");
+              <span class="art-change-badge">${hasArt ? "Change Art" : "Import Art"}</span>
+            </div>
+            <div class="ascendancy-info">
+              <h3 class="ascendancy-name">${escapeHtml(asc.name)}</h3>
+              <p class="ascendancy-desc">${escapeHtml(asc.desc)}</p>
+            </div>
+          </div>
+          ${bodyContent}
+          ${addBtnHtml}
+        </article>
+      `;
+    }
+
+    function renderSidebar() {
+      const sidebar = document.getElementById("asc-sidebar");
+      if (!sidebar) return;
+
+      const html = POE2_CLASSES.map((cls) => {
+        const linksHtml = cls.ascendancies
+          .map((asc) => {
+            const key = ascKey(cls.id, asc.name);
+            const domId = ascDomId(cls.id, asc.name);
+            const activeClass = hoveredOrScrolledAscKey === key ? " is-active" : "";
+            return `
+              <li>
+                <a
+                  href="#${escapeAttr(domId)}"
+                  class="asc-sidebar-link${activeClass}"
+                  data-asc-key="${escapeAttr(key)}"
+                  data-target-id="${escapeAttr(domId)}"
+                >${escapeHtml(asc.name)}</a>
+              </li>
+            `;
+          })
+          .join("");
 
         return `
-          <section class="class-section" id="${escapeHtml(cls.id)}">
+          <div class="asc-sidebar-group">
+            <div class="asc-sidebar-class">${escapeHtml(cls.name)}</div>
+            <ul class="asc-sidebar-list">${linksHtml}</ul>
+          </div>
+        `;
+      }).join("");
+
+      sidebar.innerHTML = html;
+    }
+
+    function renderPickerOptions() {
+      const picker = document.getElementById("asc-picker");
+      if (!picker) return;
+      const currentVal = picker.value;
+      const options = [`<option value="">-- Jump to Ascendancy --</option>`];
+
+      POE2_CLASSES.forEach((cls) => {
+        cls.ascendancies.forEach((asc) => {
+          const key = ascKey(cls.id, asc.name);
+          options.push(`<option value="${escapeAttr(key)}">${escapeHtml(cls.name)} — ${escapeHtml(asc.name)}</option>`);
+        });
+      });
+
+      picker.innerHTML = options.join("");
+      if (currentVal) picker.value = currentVal;
+    }
+
+    function renderApp() {
+      document.body.classList.toggle("visitor-mode", isDisplayOnlyMode);
+
+      const modeBtn = document.getElementById("toggle-mode-btn");
+      if (modeBtn) {
+        if (isDisplayOnlyMode) {
+          modeBtn.textContent = "Edit Builds (Editor)";
+          modeBtn.classList.add("active");
+        } else {
+          modeBtn.textContent = "Display Builds (Visitor)";
+          modeBtn.classList.remove("active");
+        }
+      }
+
+      renderSidebar();
+      renderPickerOptions();
+
+      const root = document.getElementById("index-root");
+      if (!root) return;
+
+      const sectionsHtml = POE2_CLASSES.map((cls) => {
+        const cardsHtml = cls.ascendancies
+          .map((asc) => renderAscendancyCardHtml(cls, asc, isDisplayOnlyMode))
+          .join("");
+
+        return `
+          <section class="class-section" id="class-${escapeAttr(cls.id)}">
             <div class="class-header">
               <h2 class="class-title">${escapeHtml(cls.name)}</h2>
               <span class="class-meta">${escapeHtml(cls.role)}</span>
@@ -2271,327 +1965,646 @@
         `;
       }).join("");
 
-      const serializedPalettes = JSON.stringify(memoryPalettes).replace(/</g, "\u003c");
+      root.innerHTML = sectionsHtml;
+
+      root.querySelectorAll("img.ascendancy-art[src]").forEach((imgEl) => {
+        const cardEl = imgEl.closest(".ascendancy-card");
+        const key = cardEl ? cardEl.getAttribute("data-asc-key") : "";
+        if (!key) return;
+
+        const onLoaded = () => {
+          const extracted = extractPaletteFromImageElement(imgEl);
+          if (extracted) {
+            memoryPalettes[key] = extracted;
+            applyPaletteToCard(cardEl, extracted);
+            if (hoveredOrScrolledAscKey === key) {
+              applyPaletteToBody(extracted, key);
+            }
+          }
+        };
+
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          onLoaded();
+        } else {
+          imgEl.addEventListener("load", onLoaded, { once: true });
+        }
+      });
+    }
+
+    function buildStandaloneVisitorHtml() {
+      const clonedState = { buildsByAsc: {} };
+      Object.keys(appState.buildsByAsc).forEach((key) => {
+        const filled = (appState.buildsByAsc[key] || []).filter(isRowFilled);
+        clonedState.buildsByAsc[key] = filled.map((r) => ({ ...r }));
+      });
+
+      const clonedArt = {};
+      POE2_CLASSES.forEach((cls) => {
+        cls.ascendancies.forEach((asc) => {
+          const key = ascKey(cls.id, asc.name);
+          const resolved = sanitizeUrl(memoryArtUrls[key] || asc.artUrl || "");
+          if (resolved) {
+            clonedArt[key] = resolved;
+          }
+        });
+      });
+
+      const sectionsHtml = POE2_CLASSES.map((cls) => {
+        const cardsHtml = cls.ascendancies
+          .map((asc) => {
+            const key = ascKey(cls.id, asc.name);
+            const domId = ascDomId(cls.id, asc.name);
+            const rows = clonedState.buildsByAsc[key] || [];
+            const artSrc = clonedArt[key] || "";
+            const hasArt = Boolean(artSrc);
+            const palette = memoryPalettes[key];
+
+            const styleVars = palette
+              ? `--card-accent:${palette.accent};--card-bright:${palette.bright};--card-glow:${palette.glow};--card-tint:${palette.tint};--card-border:${palette.border};`
+              : "";
+
+            const bgStyle = hasArt ? `background-image: url(&quot;${escapeAttr(artSrc)}&quot;);` : "";
+
+            const tableBody = rows.length
+              ? `
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th style="width: 24%;">Build Name</th>
+                        <th style="width: 26%;">Main Skill</th>
+                        <th style="width: 25%;">Build Link</th>
+                        <th style="width: 25%;">Guide / Planner</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${rows.map((r) => {
+                        const skillLabel = resolveSkillLabel(r);
+                        return `
+                          <tr>
+                            <td>${r.name.trim() ? escapeHtml(r.name.trim()) : `<span class="empty-cell">—</span>`}</td>
+                            <td>${skillLabel ? escapeHtml(skillLabel) : `<span class="empty-cell">—</span>`}</td>
+                            <td>${renderLinkCell(r.link1, "Build Link")}</td>
+                            <td>${renderLinkCell(r.link2, "Guide / Planner")}</td>
+                          </tr>
+                        `;
+                      }).join("")}
+                    </tbody>
+                  </table>
+                </div>
+              `
+              : `<div class="empty-builds-msg">No builds listed yet for ${escapeHtml(asc.name)}.</div>`;
+
+            return `
+              <article class="ascendancy-card${hasArt ? " has-bg-art" : ""}${palette ? " has-custom-palette" : ""}" id="${escapeAttr(domId)}" data-asc-key="${escapeAttr(key)}"${styleVars ? ` style="${escapeAttr(styleVars)}"` : ""}>
+                <div class="ascendancy-card-bg-layer" aria-hidden="true"${bgStyle ? ` style="${bgStyle}"` : ""}></div>
+                <div class="ascendancy-card-scrim" aria-hidden="true"></div>
+                <div class="ascendancy-top">
+                  <div class="ascendancy-art-box">
+                    ${hasArt
+                      ? `<img class="ascendancy-art" src="${escapeAttr(artSrc)}" alt="${escapeAttr(asc.name)} artwork" loading="lazy" decoding="async" />`
+                      : `<div class="art-placeholder-label"><strong>${escapeHtml(asc.name)} Art</strong><span>${escapeHtml(asc.artTone)}</span></div>`
+                    }
+                  </div>
+                  <div class="ascendancy-info">
+                    <h3 class="ascendancy-name">${escapeHtml(asc.name)}</h3>
+                    <p class="ascendancy-desc">${escapeHtml(asc.desc)}</p>
+                  </div>
+                </div>
+                ${tableBody}
+              </article>
+            `;
+          })
+          .join("");
+
+        return `
+          <section class="class-section" id="class-${escapeAttr(cls.id)}">
+            <div class="class-header">
+              <h2 class="class-title">${escapeHtml(cls.name)}</h2>
+              <span class="class-meta">${escapeHtml(cls.role)}</span>
+            </div>
+            <div class="ascendancies-grid">${cardsHtml}</div>
+          </section>
+        `;
+      }).join("");
+
+      const sidebarHtml = POE2_CLASSES.map((cls) => {
+        const linksHtml = cls.ascendancies
+          .map((asc) => {
+            const key = ascKey(cls.id, asc.name);
+            const domId = ascDomId(cls.id, asc.name);
+            return `
+              <li>
+                <a href="#${escapeAttr(domId)}" class="asc-sidebar-link" data-asc-key="${escapeAttr(key)}" data-target-id="${escapeAttr(domId)}">${escapeHtml(asc.name)}</a>
+              </li>
+            `;
+          })
+          .join("");
+        return `
+          <div class="asc-sidebar-group">
+            <div class="asc-sidebar-class">${escapeHtml(cls.name)}</div>
+            <ul class="asc-sidebar-list">${linksHtml}</ul>
+          </div>
+        `;
+      }).join("");
+
+      const styleTagMatch = document.head.innerHTML.match(/<style>([\s\S]*?)<\/style>/i);
+      const cssContent = styleTagMatch ? styleTagMatch[1] : "";
+      const serializedPalettes = JSON.stringify(memoryPalettes).replace(/</g, "\\u003c");
 
       return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Build Index</title>
+  <title>Build Index — Visitor Guide</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="Path_of_Exile_2_Logo.png" />
+  <link rel="apple-touch-icon" href="Path_of_Exile_2_Logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  ${styleBlock}
+  <style>${cssContent}</style>
 </head>
 <body data-active-asc="neutral" class="visitor-mode visitor-export">
   <header class="hero" id="top-hero">
     <h1>Build Index</h1>
   </header>
-
   <div class="page-shell">
-    <aside class="asc-sidebar" id="asc-sidebar" aria-label="Ascendancies navigation"></aside>
+    <aside class="asc-sidebar" id="asc-sidebar" aria-label="Ascendancies navigation">${sidebarHtml}</aside>
     <main class="container" id="index-root">${sectionsHtml}</main>
   </div>
-
   <script>
-    const customPalettes = ${serializedPalettes};
-    let activeAsc = "";
+    (function () {
+      const palettes = ${serializedPalettes};
+      let activeKey = "";
 
-    function updateTheme() {
-      document.body.setAttribute("data-active-asc", activeAsc || "neutral");
-      const pal = activeAsc ? customPalettes[activeAsc] : null;
-      if (pal) {
-        document.body.style.setProperty("--theme-accent", pal.accent);
-        document.body.style.setProperty("--theme-bright", pal.bright);
-        document.body.style.setProperty("--theme-glow", pal.glow);
-        document.body.style.setProperty("--theme-tint", pal.tint);
-        document.body.style.setProperty("--theme-border", pal.border);
-      } else {
-        document.body.style.removeProperty("--theme-accent");
-        document.body.style.removeProperty("--theme-bright");
-        document.body.style.removeProperty("--theme-glow");
-        document.body.style.removeProperty("--theme-tint");
-        document.body.style.removeProperty("--theme-border");
-      }
+      function applyBodyTheme(key) {
+        activeKey = key || "";
+        document.querySelectorAll(".ascendancy-card.is-focused").forEach((el) => el.classList.remove("is-focused"));
+        document.querySelectorAll(".asc-sidebar-link.is-active").forEach((el) => el.classList.remove("is-active"));
 
-      document.querySelectorAll(".ascendancy-card").forEach((card) => {
-        card.classList.toggle("is-focused", card.getAttribute("data-asc-key") === activeAsc);
-      });
-
-      document.querySelectorAll(".asc-sidebar-link").forEach((link) => {
-        link.classList.toggle("is-active", link.getAttribute("data-asc-key") === activeAsc);
-      });
-    }
-
-    let exportScrollAnimId = 0;
-    let isExportProgrammaticScroll = false;
-
-    function easeInOutCubicExport(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
-
-    function getExportTargetScrollY(card) {
-      const currentY = window.scrollY || window.pageYOffset || 0;
-      const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      return Math.max(0, Math.min(maxScrollY, currentY + card.getBoundingClientRect().top - 24));
-    }
-
-    function smoothScrollToCardExport(card, key) {
-      if (!card) return;
-      if (exportScrollAnimId) {
-        cancelAnimationFrame(exportScrollAnimId);
-        exportScrollAnimId = 0;
-      }
-      activeAsc = key;
-      isExportProgrammaticScroll = true;
-      updateTheme();
-
-      const startY = window.scrollY || window.pageYOffset || 0;
-      const initialDestY = getExportTargetScrollY(card);
-      const initialDelta = Math.abs(initialDestY - startY);
-      if (initialDelta < 2) {
-        window.scrollTo(0, initialDestY);
-        isExportProgrammaticScrolling = false;
-        return;
-      }
-      const duration = Math.min(540, Math.max(260, initialDelta * 0.11));
-      const startTime = performance.now();
-      let lastAppliedY = startY;
-
-      function step(now) {
-        const p = Math.min(1, (now - startTime) / duration);
-        const eased = easeInOutCubicExport(p);
-        const currentDestY = getExportTargetScrollY(card);
-        const idealY = startY + (currentDestY - startY) * eased;
-
-        const actualY = window.scrollY || window.pageYOffset || 0;
-        if (Math.abs(actualY - lastAppliedY) > 18) {
-          exportScrollAnimId = 0;
-          isExportProgrammaticScroll = false;
+        if (!activeKey) {
+          document.body.style.removeProperty("--theme-accent");
+          document.body.style.removeProperty("--theme-bright");
+          document.body.style.removeProperty("--theme-glow");
+          document.body.style.removeProperty("--theme-tint");
+          document.body.style.removeProperty("--theme-border");
+          document.body.setAttribute("data-active-asc", "neutral");
           return;
         }
 
-        const nextY = p < 1 ? idealY : currentDestY;
-        window.scrollTo(0, nextY);
-        lastAppliedY = nextY;
-        if (p < 1) {
-          exportScrollAnimId = requestAnimationFrame(step);
+        const card = document.querySelector('.ascendancy-card[data-asc-key="' + activeKey.replace(/"/g, '\\"') + '"]');
+        if (card) card.classList.add("is-focused");
+
+        const link = document.querySelector('.asc-sidebar-link[data-asc-key="' + activeKey.replace(/"/g, '\\"') + '"]');
+        if (link) link.classList.add("is-active");
+
+        const p = palettes[activeKey];
+        if (p) {
+          document.body.style.setProperty("--theme-accent", p.accent);
+          document.body.style.setProperty("--theme-bright", p.bright);
+          document.body.style.setProperty("--theme-glow", p.glow);
+          document.body.style.setProperty("--theme-tint", p.tint);
+          document.body.style.setProperty("--theme-border", p.border);
+          document.body.setAttribute("data-active-asc", activeKey);
         } else {
-          exportScrollAnimId = 0;
-          setTimeout(() => { isExportProgrammaticScroll = false; }, 80);
+          document.body.style.removeProperty("--theme-accent");
+          document.body.style.removeProperty("--theme-bright");
+          document.body.style.removeProperty("--theme-glow");
+          document.body.style.removeProperty("--theme-tint");
+          document.body.style.removeProperty("--theme-border");
+          document.body.setAttribute("data-active-asc", activeKey);
         }
       }
-      exportScrollAnimId = requestAnimationFrame(step);
-    }
 
-    (function buildExportSidebar() {
-      const sidebar = document.getElementById("asc-sidebar");
-      if (!sidebar) return;
-      const sections = Array.from(document.querySelectorAll(".class-section"));
-      sections.forEach((sec) => {
-        const titleEl = sec.querySelector(".class-title");
-        const cards = Array.from(sec.querySelectorAll(".ascendancy-card"));
-        if (cards.length === 0) return;
+      function smoothScrollTo(targetEl, duration = 680) {
+        if (!targetEl) return;
+        const rect = targetEl.getBoundingClientRect();
+        const marginTop = parseFloat(getComputedStyle(targetEl).scrollMarginTop) || 72;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const targetY = Math.max(0, Math.min(maxScroll, rect.top + window.scrollY - marginTop));
+        const startY = window.scrollY;
+        const distance = targetY - startY;
+        if (Math.abs(distance) < 2) return;
 
-        const group = document.createElement("div");
-        group.className = "asc-sidebar-group";
+        let startTime = null;
+        const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-        if (titleEl && titleEl.textContent.trim()) {
-          const classLabel = document.createElement("div");
-          classLabel.className = "asc-sidebar-class";
-          classLabel.textContent = titleEl.textContent.trim();
-          group.appendChild(classLabel);
+        function step(now) {
+          if (startTime === null) startTime = now;
+          const elapsed = now - startTime;
+          const progress = Math.min(1, elapsed / duration);
+          window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+          if (progress < 1) requestAnimationFrame(step);
         }
+        requestAnimationFrame(step);
+      }
 
-        const ul = document.createElement("ul");
-        ul.className = "asc-sidebar-list";
+      document.addEventListener("click", (e) => {
+        const link = e.target.closest(".asc-sidebar-link");
+        if (!link) return;
+        e.preventDefault();
+        const key = link.getAttribute("data-asc-key") || "";
+        const targetId = link.getAttribute("data-target-id") || "";
+        applyBodyTheme(key);
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (targetEl) smoothScrollTo(targetEl, 680);
+      });
 
-        cards.forEach((card) => {
-          const key = card.getAttribute("data-asc-key") || "";
-          const nameEl = card.querySelector(".ascendancy-name");
-          const li = document.createElement("li");
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "asc-sidebar-link";
-          btn.setAttribute("data-asc-key", key);
-          btn.textContent = nameEl ? nameEl.textContent.trim() : key;
-          btn.addEventListener("click", () => {
-            smoothScrollToCardExport(card, key);
-          });
-          li.appendChild(btn);
-          ul.appendChild(li);
+      document.addEventListener("mouseover", (e) => {
+        const card = e.target.closest(".ascendancy-card");
+        if (!card) return;
+        const key = card.getAttribute("data-asc-key") || "";
+        if (key && key !== activeKey) applyBodyTheme(key);
+      });
+
+      let scrollTicking = false;
+      window.addEventListener("scroll", () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          scrollTicking = false;
+          const cards = Array.from(document.querySelectorAll(".ascendancy-card"));
+          if (!cards.length) return;
+          const threshold = window.innerHeight * 0.35;
+          let current = "";
+          for (const c of cards) {
+            const r = c.getBoundingClientRect();
+            if (r.top <= threshold && r.bottom >= 80) {
+              current = c.getAttribute("data-asc-key") || "";
+            }
+          }
+          if (current && current !== activeKey) {
+            applyBodyTheme(current);
+          }
         });
-
-        group.appendChild(ul);
-        sidebar.appendChild(group);
-      });
+      }, { passive: true });
     })();
-
-    document.querySelectorAll(".ascendancy-card").forEach((card) => {
-      const key = card.getAttribute("data-asc-key") || "";
-      card.addEventListener("mouseenter", () => {
-        activeAsc = key;
-        updateTheme();
-      });
-      card.addEventListener("mouseleave", () => {
-        if (activeAsc === key) {
-          activeAsc = "";
-          updateTheme();
-        }
-      });
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-      if (isExportProgrammaticScroll) return;
-      const hero = document.getElementById("top-hero");
-      if (hero && hero.getBoundingClientRect().bottom > 80) {
-        activeAsc = "";
-        updateTheme();
-        return;
-      }
-      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (visible.length > 0) {
-        activeAsc = visible[0].target.getAttribute("data-asc-key") || "";
-        updateTheme();
-      }
-    }, { threshold: [0.2, 0.45, 0.7], rootMargin: "-10% 0px -35% 0px" });
-
-    document.querySelectorAll(".ascendancy-card").forEach((c) => observer.observe(c));
   <\/script>
 </body>
 </html>`;
     }
 
-    async function exportVisitorHtmlFile() {
-      const htmlString = await buildStandaloneVisitorHtml();
+    function triggerVisitorHtmlDownload() {
+      const htmlString = buildStandaloneVisitorHtml();
       const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "poe2-ascendancy-builds-visitor.html";
+      a.download = "poe2-build-index-visitor.html";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
 
-    async function exportVisitorPdf() {
-      const htmlString = await buildStandaloneVisitorHtml();
-      const printWin = window.open("", "_blank");
-      if (!printWin) {
+    function triggerVisitorPdfExport() {
+      const wasEditor = !isDisplayOnlyMode;
+      if (wasEditor) {
+        isDisplayOnlyMode = true;
+        renderApp();
+      }
+      setTimeout(() => {
         window.print();
-        return;
-      }
-      printWin.document.open();
-      printWin.document.write(htmlString);
-      printWin.document.close();
-      printWin.onload = () => {
-        setTimeout(() => {
-          printWin.focus();
-          printWin.print();
-        }, 350);
-      };
+        if (wasEditor) {
+          setTimeout(() => {
+            isDisplayOnlyMode = false;
+            renderApp();
+          }, 250);
+        }
+      }, 120);
     }
 
-    document.getElementById("art-file-input").addEventListener("change", async (e) => {
-      if (isDisplayOnlyMode) return;
-      const file = e.target.files && e.target.files[0];
-      const targetKey = pendingUploadAscKey;
-      pendingUploadAscKey = "";
-      if (!file || !targetKey) return;
-
-      const reader = new FileReader();
-      reader.onload = async () => {
-        if (typeof reader.result !== "string") return;
-        const dataUrl = reader.result;
-        memoryArtUrls[targetKey] = dataUrl;
-
-        const pal = await extractDominantPaletteFromSrc(dataUrl);
-        if (pal) {
-          memoryPalettes[targetKey] = pal;
-        } else {
-          delete memoryPalettes[targetKey];
-        }
-
-        await idbPutArt(targetKey, dataUrl);
-
-        const state = loadSavedState();
-        state.artByAsc[targetKey] = dataUrl;
-        saveState(state);
-        renderIndex();
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById("asc-picker").addEventListener("change", (e) => {
-      const value = e.target.value;
-      jumpToAscendancy(value);
-      e.target.value = "";
-    });
-
-    document.getElementById("reset-theme-btn").addEventListener("click", () => {
-      if (activeScrollAnimId) {
-        cancelAnimationFrame(activeScrollAnimId);
-        activeScrollAnimId = 0;
+    function bindEvents() {
+      const sidebar = document.getElementById("asc-sidebar");
+      if (sidebar) {
+        sidebar.addEventListener("click", (e) => {
+          const link = e.target.closest(".asc-sidebar-link");
+          if (!link) return;
+          e.preventDefault();
+          const key = link.getAttribute("data-asc-key") || "";
+          const targetId = link.getAttribute("data-target-id") || "";
+          setActiveAscendancyTheme(key);
+          const targetEl = targetId ? document.getElementById(targetId) : getCardElementByKey(key);
+          if (targetEl) {
+            smoothScrollToElement(targetEl, 680);
+          }
+        });
       }
-      isProgrammaticScrolling = true;
-      hoveredOrScrolledAscKey = "";
-      applyThemeState();
-      const startY = window.scrollY || window.pageYOffset || 0;
-      const duration = Math.min(650, Math.max(320, startY * 0.2));
-      const startTime = performance.now();
-      function stepTop(now) {
-        const p = Math.min(1, (now - startTime) / duration);
-        window.scrollTo(0, startY * (1 - easeInOutCubic(p)));
-        if (p < 1) {
-          activeScrollAnimId = requestAnimationFrame(stepTop);
-        } else {
-          activeScrollAnimId = 0;
-          setTimeout(() => { isProgrammaticScrolling = false; }, 120);
-        }
+
+      const picker = document.getElementById("asc-picker");
+      if (picker) {
+        picker.addEventListener("change", () => {
+          const val = picker.value;
+          if (val) {
+            focusAndScrollToAscendancy(val);
+          }
+        });
       }
-      activeScrollAnimId = requestAnimationFrame(stepTop);
-    });
 
-    document.getElementById("toggle-mode-btn").addEventListener("click", () => {
-      isDisplayOnlyMode = !isDisplayOnlyMode;
-      renderIndex();
-    });
+      const resetThemeBtn = document.getElementById("reset-theme-btn");
+      if (resetThemeBtn) {
+        resetThemeBtn.addEventListener("click", () => {
+          if (picker) picker.value = "";
+          setActiveAscendancyTheme("");
+          const hero = document.getElementById("top-hero");
+          if (hero) {
+            smoothScrollToElement(hero, 550);
+          } else {
+            window.scrollTo({ top: 0 });
+          }
+        });
+      }
 
-    document.getElementById("export-html-btn").addEventListener("click", () => {
-      exportVisitorHtmlFile();
-    });
+      const toggleModeBtn = document.getElementById("toggle-mode-btn");
+      if (toggleModeBtn) {
+        toggleModeBtn.addEventListener("click", () => {
+          isDisplayOnlyMode = !isDisplayOnlyMode;
+          renderApp();
+        });
+      }
 
-    document.getElementById("export-pdf-btn").addEventListener("click", () => {
-      exportVisitorPdf();
-    });
+      const exportHtmlBtn = document.getElementById("export-html-btn");
+      if (exportHtmlBtn) {
+        exportHtmlBtn.addEventListener("click", triggerVisitorHtmlDownload);
+      }
 
-    document.getElementById("clear-storage-btn").addEventListener("click", async () => {
-      if (isDisplayOnlyMode) return;
-      Object.keys(memoryArtUrls).forEach((k) => delete memoryArtUrls[k]);
-      Object.keys(memoryPalettes).forEach((k) => delete memoryPalettes[k]);
-      await idbClearArt();
-      cachedState = { builds: {}, artByAsc: {} };
-      localStorage.removeItem(STORAGE_KEY);
-      renderIndex();
-    });
+      const exportPdfBtn = document.getElementById("export-pdf-btn");
+      if (exportPdfBtn) {
+        exportPdfBtn.addEventListener("click", triggerVisitorPdfExport);
+      }
 
-    async function initApp() {
-      populateAscendancyPicker();
-      populateAscendancySidebar();
-      const persistedArt = await idbGetAllArt();
-      Object.assign(memoryArtUrls, persistedArt);
+      const clearBtn = document.getElementById("clear-storage-btn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", async () => {
+          const confirmed = window.confirm("Reset all build rows and imported ascendancy art?");
+          if (!confirmed) return;
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (_err) {
+            // Ignore
+          }
+          await idbClearArt();
+          Object.keys(memoryPalettes).forEach((k) => delete memoryPalettes[k]);
+          appState = getDefaultState();
+          setActiveAscendancyTheme("");
+          renderApp();
+        });
+      }
 
-      // Render DOM immediately without waiting on canvas color analysis of every image
-      renderIndex();
+      const fileInput = document.getElementById("art-file-input");
+      if (fileInput) {
+        fileInput.addEventListener("change", async () => {
+          const file = fileInput.files && fileInput.files[0];
+          const targetKey = pendingUploadAscKey;
+          fileInput.value = "";
+          pendingUploadAscKey = "";
+          if (!file || !targetKey) return;
 
-      const saved = loadSavedState();
-      const combinedArt = { ...(saved.artByAsc || {}), ...memoryArtUrls };
-      hydratePalettesInBackground(combinedArt);
+          const reader = new FileReader();
+          reader.onload = async () => {
+            const dataUrl = typeof reader.result === "string" ? reader.result : "";
+            if (!dataUrl) return;
+            await idbSetArt(targetKey, dataUrl);
+            syncCardVisualArt(targetKey, dataUrl);
+            setActiveAscendancyTheme(targetKey);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const root = document.getElementById("index-root");
+      if (root) {
+        root.addEventListener("click", (e) => {
+          const addBtn = e.target.closest('[data-action="add-row"]');
+          if (addBtn) {
+            if (isDisplayOnlyMode) return;
+            const card = addBtn.closest(".ascendancy-card");
+            const key = card ? card.getAttribute("data-asc-key") : "";
+            if (!key) return;
+            if (!Array.isArray(appState.buildsByAsc[key])) {
+              appState.buildsByAsc[key] = [];
+            }
+            appState.buildsByAsc[key].push(makeEmptyRow());
+            saveState();
+            renderApp();
+            return;
+          }
+
+          const artBox = e.target.closest('[data-action="pick-art"]');
+          if (artBox) {
+            if (isDisplayOnlyMode) return;
+            const card = artBox.closest(".ascendancy-card");
+            const key = card ? card.getAttribute("data-asc-key") : "";
+            if (!key) return;
+            pendingUploadAscKey = key;
+            if (fileInput) fileInput.click();
+          }
+        });
+
+        root.addEventListener("input", (e) => {
+          if (isDisplayOnlyMode) return;
+          const input = e.target.closest(".cell-input");
+          if (!input) return;
+          const card = input.closest(".ascendancy-card");
+          const tr = input.closest("tr[data-row-index]");
+          if (!card || !tr) return;
+
+          const key = card.getAttribute("data-asc-key");
+          const rowIdx = Number(tr.getAttribute("data-row-index"));
+          const field = input.getAttribute("data-field");
+          if (!key || Number.isNaN(rowIdx) || !field) return;
+
+          const rows = appState.buildsByAsc[key];
+          if (!rows || !rows[rowIdx]) return;
+
+          rows[rowIdx][field] = input.value;
+          saveState();
+        });
+
+        root.addEventListener("change", (e) => {
+          if (isDisplayOnlyMode) return;
+          const select = e.target.closest('select[data-field="skillMode"]');
+          if (!select) return;
+          const card = select.closest(".ascendancy-card");
+          const tr = select.closest("tr[data-row-index]");
+          if (!card || !tr) return;
+
+          const key = card.getAttribute("data-asc-key");
+          const rowIdx = Number(tr.getAttribute("data-row-index"));
+          if (!key || Number.isNaN(rowIdx)) return;
+
+          const rows = appState.buildsByAsc[key];
+          if (!rows || !rows[rowIdx]) return;
+
+          rows[rowIdx].skillMode = select.value;
+          const customInput = tr.querySelector('input[data-field="skillCustom"]');
+          if (customInput) {
+            if (select.value === "__CUSTOM__") {
+              customInput.style.display = "";
+              customInput.focus();
+            } else {
+              customInput.style.display = "none";
+            }
+          }
+          saveState();
+        });
+
+        root.addEventListener("mouseover", (e) => {
+          const card = e.target.closest(".ascendancy-card");
+          if (!card) return;
+          const key = card.getAttribute("data-asc-key") || "";
+          if (key && key !== hoveredOrScrolledAscKey) {
+            setActiveAscendancyTheme(key);
+          }
+        });
+      }
+
+      let scrollTicking = false;
+      window.addEventListener("scroll", () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          scrollTicking = false;
+          const cards = Array.from(document.querySelectorAll(".ascendancy-card"));
+          if (!cards.length) return;
+          const threshold = window.innerHeight * 0.35;
+          let currentKey = "";
+          for (const card of cards) {
+            const rect = card.getBoundingClientRect();
+            if (rect.top <= threshold && rect.bottom >= 80) {
+              currentKey = card.getAttribute("data-asc-key") || "";
+            }
+          }
+          if (currentKey && currentKey !== hoveredOrScrolledAscKey) {
+            setActiveAscendancyTheme(currentKey);
+          }
+        });
+      }, { passive: true });
     }
 
-    initApp();
+    async function init() {
+      bindEvents();
+      renderApp();
+      await idbGetAllArt();
+
+      Object.keys(memoryArtUrls).forEach((key) => {
+        syncCardVisualArt(key, memoryArtUrls[key]);
+      });
+
+      if (hoveredOrScrolledAscKey && memoryPalettes[hoveredOrScrolledAscKey]) {
+        applyPaletteToBody(memoryPalettes[hoveredOrScrolledAscKey], hoveredOrScrolledAscKey);
+      }
+    }
+
+    init();
   </script>
 </body>
-</html>
+</html>"""
+
+# Fix line 3 (remove misplaced link before <head>) and line 265 (- { -> * {)
+lines = base_code.splitlines()
+cleaned_lines = []
+for idx, line in enumerate(lines, 1):
+    if line.strip() == '<link rel="icon" type="image/png" href="./nom-de-votre-icone.png" />':
+        continue
+    if line.strip() == "- {":
+        cleaned_lines.append(line.replace("- {", "* {", 1))
+        continue
+    cleaned_lines.append(line)
+
+fixed_code = "\n".join(cleaned_lines)
+
+initial_builds_snippet = """    const INITIAL_BUILDS = {
+      // Exemple :
+      // "witch__Infernalist": [
+      //   {
+      //     name: "Nom du build",
+      //     skillMode: "spell::Fireball",
+      //     skillCustom: "",
+      //     link1: "https://exemple.com/planner",
+      //     link2: "https://exemple.com/guide"
+      //   }
+      // ]
+    };
+
+"""
+
+# Insert INITIAL_BUILDS right before const STORAGE_KEY
+target = '    const STORAGE_KEY = "poe2_build_index_v20_fast_large_cards";'
+assert target in fixed_code, "STORAGE_KEY not found"
+fixed_code = fixed_code.replace(target, initial_builds_snippet + target, 1)
+
+# Also wire INITIAL_BUILDS cleanly inside loadSavedState() so that when there is no localStorage data,
+# builds defined in INITIAL_BUILDS appear automatically!
+old_load_block = """    function loadSavedState() {
+      const fallback = getDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return fallback;
+
+        const merged = getDefaultState();
+        if (parsed.buildsByAsc && typeof parsed.buildsByAsc === "object") {
+          Object.keys(merged.buildsByAsc).forEach((key) => {
+            if (Array.isArray(parsed.buildsByAsc[key])) {
+              const rows = parsed.buildsByAsc[key].map(normalizeRow);
+              merged.buildsByAsc[key] = rows.length ? rows : [makeEmptyRow()];
+            }
+          });
+        }
+        return merged;
+      } catch (_err) {
+        return fallback;
+      }
+    }"""
+
+new_load_block = """    function applyInitialBuilds(targetState) {
+      if (!INITIAL_BUILDS || typeof INITIAL_BUILDS !== "object") return targetState;
+      Object.keys(INITIAL_BUILDS).forEach((key) => {
+        if (!Object.prototype.hasOwnProperty.call(targetState.buildsByAsc, key)) return;
+        const rawList = INITIAL_BUILDS[key];
+        if (!Array.isArray(rawList) || !rawList.length) return;
+        const normalized = rawList.map(normalizeRow);
+        while (normalized.length < INITIAL_ROWS_PER_ASCENDANCY) {
+          normalized.push(makeEmptyRow());
+        }
+        targetState.buildsByAsc[key] = normalized;
+      });
+      return targetState;
+    }
+
+    function loadSavedState() {
+      const fallback = applyInitialBuilds(getDefaultState());
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return fallback;
+
+        const merged = applyInitialBuilds(getDefaultState());
+        if (parsed.buildsByAsc && typeof parsed.buildsByAsc === "object") {
+          Object.keys(merged.buildsByAsc).forEach((key) => {
+            if (Array.isArray(parsed.buildsByAsc[key])) {
+              const rows = parsed.buildsByAsc[key].map(normalizeRow);
+              merged.buildsByAsc[key] = rows.length ? rows : [makeEmptyRow()];
+            }
+          });
+        }
+        return merged;
+      } catch (_err) {
+        return fallback;
+      }
+    }"""
+
+assert old_load_block in fixed_code, "old_load_block not found"
+fixed_code = fixed_code.replace(old_load_block, new_load_block, 1)
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(fixed_code)
+
+print("Total lines in index.html:", len(fixed_code.splitlines()))
+for idx, l in enumerate(fixed_code.splitlines(), 1):
+    if "INITIAL_BUILDS" in l or "STORAGE_KEY" in l:
+        print(f"Line {idx}: {l}")
