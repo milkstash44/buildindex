@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-<link rel="icon" type="image/png" href="./nom-de-votre-icone.png" />
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -229,7 +228,7 @@
       --theme-border: #665124;
     }
 
-- {
+* {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -300,20 +299,75 @@
       font-size: 0.92rem;
     }
 
-    .toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(7, 6, 6, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--theme-border);
-      padding: 0.7rem 1rem;
+    .settings-anchor {
+      position: fixed;
+      top: 0.7rem;
+      right: 0.85rem;
+      z-index: 45;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    body.visitor-export .settings-anchor {
+      display: none !important;
+    }
+
+    .settings-trigger {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(155, 149, 139, 0.16);
+      background: rgba(10, 9, 8, 0.55);
+      color: var(--text-muted);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      cursor: pointer;
+      opacity: 0.42;
+      transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .settings-trigger:hover,
+    .settings-trigger:focus-visible,
+    .settings-anchor.is-open .settings-trigger {
+      opacity: 0.95;
+      color: var(--theme-bright);
+      border-color: var(--theme-border);
+      background: rgba(14, 12, 10, 0.92);
+    }
+
+    .settings-anchor.is-open .settings-trigger svg {
+      transform: rotate(35deg);
+    }
+
+    .settings-trigger svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.22s ease;
+    }
+
+    .toolbar {
+      display: none;
+      position: fixed;
+      top: 2.85rem;
+      right: 0.85rem;
+      z-index: 44;
+      width: min(260px, calc(100vw - 1.7rem));
+      background: rgba(10, 9, 8, 0.97);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--theme-border);
+      border-radius: 5px;
+      padding: 0.55rem;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.42rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.82);
       transition: border-color 0.25s ease;
+    }
+
+    .settings-anchor.is-open .toolbar {
+      display: flex;
     }
 
     body.visitor-export .toolbar {
@@ -903,16 +957,32 @@
     <h1>Build Index</h1>
   </header>
 
-  <nav class="toolbar" aria-label="Editor controls and mode switcher">
-    <select class="asc-picker-select editor-only-control" id="asc-picker" aria-label="Jump to an ascendancy">
-      <option value="">-- Jump to Ascendancy --</option>
-    </select>
-    <button type="button" class="btn-neutral editor-only-control" id="reset-theme-btn">Neutral Landing</button>
-    <button type="button" class="btn-mode active" id="toggle-mode-btn">Display Builds (Visitor)</button>
-    <button type="button" class="btn-export editor-only-control" id="export-html-btn">Export Visitor HTML</button>
-    <button type="button" class="btn-export editor-only-control" id="export-pdf-btn">Export Visitor PDF</button>
-    <button type="button" class="btn-reset editor-only-control" id="clear-storage-btn">Reset Entries</button>
-  </nav>
+  <div class="settings-anchor" id="settings-anchor">
+    <button
+      type="button"
+      class="settings-trigger"
+      id="settings-toggle-btn"
+      aria-label="Settings and mode switcher"
+      aria-expanded="false"
+      aria-controls="settings-menu"
+      title="Settings"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+    <nav class="toolbar" id="settings-menu" aria-label="Editor controls and mode switcher">
+      <select class="asc-picker-select editor-only-control" id="asc-picker" aria-label="Jump to an ascendancy">
+        <option value="">-- Jump to Ascendancy --</option>
+      </select>
+      <button type="button" class="btn-neutral editor-only-control" id="reset-theme-btn">Neutral Landing</button>
+      <button type="button" class="btn-mode active" id="toggle-mode-btn">Display Builds (Visitor)</button>
+      <button type="button" class="btn-export editor-only-control" id="export-html-btn">Export Visitor HTML</button>
+      <button type="button" class="btn-export editor-only-control" id="export-pdf-btn">Export Visitor PDF</button>
+      <button type="button" class="btn-reset editor-only-control" id="clear-storage-btn">Reset Entries</button>
+    </nav>
+  </div>
 
   <div class="page-shell">
     <aside class="asc-sidebar" id="asc-sidebar" aria-label="Ascendancies navigation"></aside>
@@ -921,6 +991,18 @@
   <input type="file" id="art-file-input" accept="image/*" style="display: none;" />
 
   <script>
+    const INITIAL_BUILDS = {
+      // Exemple :
+      // "witch__Infernalist": [
+      //   {
+      //     name: "Nom du build",
+      //     skill: "Nom du skill",
+      //     link1: "https://exemple.com/planner",
+      //     link2: "https://exemple.com/guide"
+      //   }
+      // ]
+    };
+
     const STORAGE_KEY = "poe2_build_index_v20_fast_large_cards";
     const IDB_NAME = "poe2_build_index_idb_v1";
     const IDB_STORE = "ascendancy_art";
@@ -931,152 +1013,6 @@
     let pendingUploadAscKey = "";
     const memoryArtUrls = {}; // In-memory art cache hydrated from IndexedDB
     const memoryPalettes = {}; // Extracted palette tokens per ascendancy key
-
-    const POE2_SKILL_GROUPS = {
-      attack: [
-        "Armor Breaker",
-        "Armour Piercing Rounds",
-        "Barbed Spear",
-        "Barrage",
-        "Blood Hunt",
-        "Bone Blast",
-        "Cluster Grenade",
-        "Crushing Impact",
-        "Disengage",
-        "Earthshatter",
-        "Electric Spear",
-        "Explosive Grenade",
-        "Explosive Shot",
-        "Falling Thunder",
-        "Ferocious Roar",
-        "Fangs of Frost",
-        "Flurry",
-        "Fragmentation Rounds",
-        "Galvanic Shards",
-        "Gas Arrow",
-        "Gas Grenade",
-        "Glacial Lance",
-        "Hammer of the Gods",
-        "High Velocity Rounds",
-        "Ice Shot",
-        "Ice Strike",
-        "Impaler",
-        "Incendiary Shot",
-        "Infernal Cry",
-        "Killing Palm",
-        "Leap Slam",
-        "Lightning Arrow",
-        "Lightning Rod",
-        "Magnetic Salvo",
-        "Maim",
-        "Molten Blast",
-        "Oil Grenade",
-        "Permafrost Bolts",
-        "Plague Nova",
-        "Plasma Blast",
-        "Pounce",
-        "Power Siphon",
-        "Primal Strikes",
-        "Rake",
-        "Rapid Shot",
-        "Rending Thrust",
-        "Rolling Slam",
-        "Scattershot",
-        "Shattering Palm",
-        "Shield Charge",
-        "Shield Wall",
-        "Shockwave Totem",
-        "Snipe",
-        "Spearfield",
-        "Spiral Volley",
-        "Staggering Palm",
-        "Storm Lance",
-        "Sunder",
-        "Tempest Flurry",
-        "Thunderous Leap",
-        "Twister",
-        "Vaulting Impact",
-        "Voltaic Mark",
-        "Whirlwind Assault",
-        "Wind Serpent's Fury"
-      ],
-      spell: [
-        "Arc",
-        "Ball Lightning",
-        "Blight",
-        "Blood Boil",
-        "Bone Cage",
-        "Bone Offering",
-        "Bone Storm",
-        "Cast on Critical",
-        "Cast on Freeze",
-        "Cast on Ignite",
-        "Cast on Shock",
-        "Cast on Minion Death",
-        "Cold Snap",
-        "Comet",
-        "Conductivity",
-        "Contagion",
-        "Corpse Conservation",
-        "Dark Effigy",
-        "Despair",
-        "Detonate Dead",
-        "Divine Bolt",
-        "Divine Retribution",
-        "Ember Fusillade",
-        "Enfeeble",
-        "Essence Drain",
-        "Eye of Winter",
-        "Fireball",
-        "Firestorm",
-        "Flameblast",
-        "Flame Wall",
-        "Flammability",
-        "Frost Bomb",
-        "Frostbolt",
-        "Frost Wall",
-        "Grim Feast",
-        "Hexblast",
-        "Hypothermia",
-        "Ice Nova",
-        "Incinerate",
-        "Living Bomb",
-        "Lightning Conduit",
-        "Lightning Storm",
-        "Lightning Warp",
-        "Mana Drain",
-        "Mana Tempest",
-        "Metamorphosis",
-        "Pain Offering",
-        "Profane Ritual",
-        "Raise Zombie",
-        "Reaper",
-        "Ravenous Swarm",
-        "Sacrifice",
-        "Sigil of Power",
-        "Skeletal Arsonist",
-        "Skeletal Brute",
-        "Skeletal Cleric",
-        "Skeletal Frost Mage",
-        "Skeletal Reaver",
-        "Skeletal Sniper",
-        "Skeletal Storm Mage",
-        "Skeletal Warrior",
-        "Solar Orb",
-        "Soul Offering",
-        "Spark",
-        "Spectral Wolf",
-        "Storm Call",
-        "Summon Infernal Hound",
-        "Summon Raging Spirits",
-        "Temporal Chains",
-        "Unearth",
-        "Unleash Flame",
-        "Vulnerability",
-        "Withering Presence",
-        "Wolves of the Pack"
-      ]
-    };
 
     const POE2_CLASSES = [
       {
@@ -1189,8 +1125,7 @@
     function makeEmptyRow() {
       return {
         name: "",
-        skillMode: "",
-        skillCustom: "",
+        skill: "",
         link1: "",
         link2: ""
       };
@@ -1209,41 +1144,50 @@
 
     function normalizeRow(raw) {
       const r = raw && typeof raw === "object" ? raw : {};
-      let skillMode = typeof r.skillMode === "string" ? r.skillMode : "";
-      let skillCustom = typeof r.skillCustom === "string" ? r.skillCustom : "";
+      let skill = typeof r.skill === "string" ? r.skill : "";
 
-      if (!skillMode && typeof r.skill === "string" && r.skill.trim()) {
-        const legacy = r.skill.trim();
-        const inAttack = POE2_SKILL_GROUPS.attack.includes(legacy);
-        const inSpell = POE2_SKILL_GROUPS.spell.includes(legacy);
-        if (inAttack) {
-          skillMode = `attack::${legacy}`;
-        } else if (inSpell) {
-          skillMode = `spell::${legacy}`;
-        } else {
-          skillMode = "__CUSTOM__";
-          skillCustom = legacy;
+      if (!skill) {
+        if (typeof r.skillCustom === "string" && r.skillCustom.trim()) {
+          skill = r.skillCustom.trim();
+        } else if (typeof r.skillMode === "string" && r.skillMode && r.skillMode !== "__CUSTOM__") {
+          skill = r.skillMode.includes("::")
+            ? r.skillMode.split("::").slice(1).join("::").trim()
+            : r.skillMode.trim();
         }
       }
 
       return {
         name: typeof r.name === "string" ? r.name : "",
-        skillMode,
-        skillCustom,
+        skill,
         link1: typeof r.link1 === "string" ? r.link1 : "",
         link2: typeof r.link2 === "string" ? r.link2 : ""
       };
     }
 
+    function applyInitialBuilds(targetState) {
+      if (!INITIAL_BUILDS || typeof INITIAL_BUILDS !== "object") return targetState;
+      Object.keys(INITIAL_BUILDS).forEach((key) => {
+        if (!Object.prototype.hasOwnProperty.call(targetState.buildsByAsc, key)) return;
+        const rawList = INITIAL_BUILDS[key];
+        if (!Array.isArray(rawList) || !rawList.length) return;
+        const normalized = rawList.map(normalizeRow);
+        while (normalized.length < INITIAL_ROWS_PER_ASCENDANCY) {
+          normalized.push(makeEmptyRow());
+        }
+        targetState.buildsByAsc[key] = normalized;
+      });
+      return targetState;
+    }
+
     function loadSavedState() {
-      const fallback = getDefaultState();
+      const fallback = applyInitialBuilds(getDefaultState());
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return fallback;
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== "object") return fallback;
 
-        const merged = getDefaultState();
+        const merged = applyInitialBuilds(getDefaultState());
         if (parsed.buildsByAsc && typeof parsed.buildsByAsc === "object") {
           Object.keys(merged.buildsByAsc).forEach((key) => {
             if (Array.isArray(parsed.buildsByAsc[key])) {
@@ -1366,14 +1310,14 @@
     }
 
     function resolveSkillLabel(row) {
-      if (row.skillMode === "__CUSTOM__") {
-        return (row.skillCustom || "").trim();
+      if (!row || typeof row !== "object") return "";
+      if (typeof row.skill === "string" && row.skill.trim()) {
+        return row.skill.trim();
       }
-      if (row.skillMode && row.skillMode.includes("::")) {
-        const parts = row.skillMode.split("::");
-        return (parts.slice(1).join("::") || "").trim();
+      if (typeof row.skillCustom === "string" && row.skillCustom.trim()) {
+        return row.skillCustom.trim();
       }
-      return (row.skillCustom || "").trim();
+      return "";
     }
 
     function isRowFilled(row) {
@@ -1694,33 +1638,6 @@
       }
     }
 
-    function renderSkillOptions(selectedMode) {
-      const attackOpts = POE2_SKILL_GROUPS.attack
-        .map((skill) => {
-          const val = `attack::${skill}`;
-          const sel = selectedMode === val ? " selected" : "";
-          return `<option value="${escapeAttr(val)}"${sel}>${escapeHtml(skill)}</option>`;
-        })
-        .join("");
-
-      const spellOpts = POE2_SKILL_GROUPS.spell
-        .map((skill) => {
-          const val = `spell::${skill}`;
-          const sel = selectedMode === val ? " selected" : "";
-          return `<option value="${escapeAttr(val)}"${sel}>${escapeHtml(skill)}</option>`;
-        })
-        .join("");
-
-      const customSel = selectedMode === "__CUSTOM__" ? " selected" : "";
-
-      return `
-        <option value="">-- Select Skill --</option>
-        <optgroup label="Attack Skills">${attackOpts}</optgroup>
-        <optgroup label="Spell Skills">${spellOpts}</optgroup>
-        <option value="__CUSTOM__"${customSel}>Custom / Other...</option>
-      `;
-    }
-
     function renderLinkCell(rawUrl, fallbackLabel) {
       const safe = sanitizeUrl(rawUrl);
       if (!safe) {
@@ -1742,7 +1659,6 @@
         `;
       }
 
-      const showCustomInput = row.skillMode === "__CUSTOM__";
       return `
         <tr data-row-index="${rowIndex}">
           <td>
@@ -1756,17 +1672,13 @@
             />
           </td>
           <td>
-            <select class="cell-select" data-field="skillMode" aria-label="Main skill">
-              ${renderSkillOptions(row.skillMode)}
-            </select>
             <input
               type="text"
-              class="cell-input custom-skill-input"
-              data-field="skillCustom"
-              value="${escapeAttr(row.skillCustom)}"
-              placeholder="Type custom skill..."
-              aria-label="Custom skill name"
-              style="${showCustomInput ? "" : "display:none;"}"
+              class="cell-input"
+              data-field="skill"
+              value="${escapeAttr(resolveSkillLabel(row))}"
+              placeholder="Main skill..."
+              aria-label="Main skill"
             />
           </td>
           <td>
@@ -2110,7 +2022,7 @@
 
       const styleTagMatch = document.head.innerHTML.match(/<style>([\s\S]*?)<\/style>/i);
       const cssContent = styleTagMatch ? styleTagMatch[1] : "";
-      const serializedPalettes = JSON.stringify(memoryPalettes).replace(/</g, "\\u003c");
+      const serializedPalettes = JSON.stringify(memoryPalettes).replace(/</g, "\u003c");
 
       return `<!DOCTYPE html>
 <html lang="en">
@@ -2153,10 +2065,10 @@
           return;
         }
 
-        const card = document.querySelector('.ascendancy-card[data-asc-key="' + activeKey.replace(/"/g, '\\"') + '"]');
+        const card = document.querySelector('.ascendancy-card[data-asc-key="' + activeKey.replace(/"/g, '\"') + '"]');
         if (card) card.classList.add("is-focused");
 
-        const link = document.querySelector('.asc-sidebar-link[data-asc-key="' + activeKey.replace(/"/g, '\\"') + '"]');
+        const link = document.querySelector('.asc-sidebar-link[data-asc-key="' + activeKey.replace(/"/g, '\"') + '"]');
         if (link) link.classList.add("is-active");
 
         const p = palettes[activeKey];
@@ -2276,6 +2188,36 @@
     }
 
     function bindEvents() {
+      const settingsAnchor = document.getElementById("settings-anchor");
+      const settingsToggleBtn = document.getElementById("settings-toggle-btn");
+
+      function setSettingsMenuOpen(open) {
+        if (!settingsAnchor || !settingsToggleBtn) return;
+        settingsAnchor.classList.toggle("is-open", Boolean(open));
+        settingsToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      if (settingsToggleBtn) {
+        settingsToggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = settingsAnchor && settingsAnchor.classList.contains("is-open");
+          setSettingsMenuOpen(!isOpen);
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (!settingsAnchor || !settingsAnchor.classList.contains("is-open")) return;
+        if (!settingsAnchor.contains(e.target)) {
+          setSettingsMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          setSettingsMenuOpen(false);
+        }
+      });
+
       const sidebar = document.getElementById("asc-sidebar");
       if (sidebar) {
         sidebar.addEventListener("click", (e) => {
@@ -2422,33 +2364,6 @@
           saveState();
         });
 
-        root.addEventListener("change", (e) => {
-          if (isDisplayOnlyMode) return;
-          const select = e.target.closest('select[data-field="skillMode"]');
-          if (!select) return;
-          const card = select.closest(".ascendancy-card");
-          const tr = select.closest("tr[data-row-index]");
-          if (!card || !tr) return;
-
-          const key = card.getAttribute("data-asc-key");
-          const rowIdx = Number(tr.getAttribute("data-row-index"));
-          if (!key || Number.isNaN(rowIdx)) return;
-
-          const rows = appState.buildsByAsc[key];
-          if (!rows || !rows[rowIdx]) return;
-
-          rows[rowIdx].skillMode = select.value;
-          const customInput = tr.querySelector('input[data-field="skillCustom"]');
-          if (customInput) {
-            if (select.value === "__CUSTOM__") {
-              customInput.style.display = "";
-              customInput.focus();
-            } else {
-              customInput.style.display = "none";
-            }
-          }
-          saveState();
-        });
 
         root.addEventListener("mouseover", (e) => {
           const card = e.target.closest(".ascendancy-card");
@@ -2500,111 +2415,4 @@
     init();
   </script>
 </body>
-</html>"""
-
-# Fix line 3 (remove misplaced link before <head>) and line 265 (- { -> * {)
-lines = base_code.splitlines()
-cleaned_lines = []
-for idx, line in enumerate(lines, 1):
-    if line.strip() == '<link rel="icon" type="image/png" href="./nom-de-votre-icone.png" />':
-        continue
-    if line.strip() == "- {":
-        cleaned_lines.append(line.replace("- {", "* {", 1))
-        continue
-    cleaned_lines.append(line)
-
-fixed_code = "\n".join(cleaned_lines)
-
-initial_builds_snippet = """    const INITIAL_BUILDS = {
-      // Exemple :
-      // "witch__Infernalist": [
-      //   {
-      //     name: "Arc/Comet Manastacker",
-      //     skillMode: "spell::Arc",
-      //     skillCustom: "",
-      //     link1: "https://exemple.com/planner",
-      //     link2: "https://exemple.com/guide"
-      //   }
-      // ]
-    };
-
-"""
-
-# Insert INITIAL_BUILDS right before const STORAGE_KEY
-target = '    const STORAGE_KEY = "poe2_build_index_v20_fast_large_cards";'
-assert target in fixed_code, "STORAGE_KEY not found"
-fixed_code = fixed_code.replace(target, initial_builds_snippet + target, 1)
-
-# Also wire INITIAL_BUILDS cleanly inside loadSavedState() so that when there is no localStorage data,
-# builds defined in INITIAL_BUILDS appear automatically!
-old_load_block = """    function loadSavedState() {
-      const fallback = getDefaultState();
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== "object") return fallback;
-
-        const merged = getDefaultState();
-        if (parsed.buildsByAsc && typeof parsed.buildsByAsc === "object") {
-          Object.keys(merged.buildsByAsc).forEach((key) => {
-            if (Array.isArray(parsed.buildsByAsc[key])) {
-              const rows = parsed.buildsByAsc[key].map(normalizeRow);
-              merged.buildsByAsc[key] = rows.length ? rows : [makeEmptyRow()];
-            }
-          });
-        }
-        return merged;
-      } catch (_err) {
-        return fallback;
-      }
-    }"""
-
-new_load_block = """    function applyInitialBuilds(targetState) {
-      if (!INITIAL_BUILDS || typeof INITIAL_BUILDS !== "object") return targetState;
-      Object.keys(INITIAL_BUILDS).forEach((key) => {
-        if (!Object.prototype.hasOwnProperty.call(targetState.buildsByAsc, key)) return;
-        const rawList = INITIAL_BUILDS[key];
-        if (!Array.isArray(rawList) || !rawList.length) return;
-        const normalized = rawList.map(normalizeRow);
-        while (normalized.length < INITIAL_ROWS_PER_ASCENDANCY) {
-          normalized.push(makeEmptyRow());
-        }
-        targetState.buildsByAsc[key] = normalized;
-      });
-      return targetState;
-    }
-
-    function loadSavedState() {
-      const fallback = applyInitialBuilds(getDefaultState());
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== "object") return fallback;
-
-        const merged = applyInitialBuilds(getDefaultState());
-        if (parsed.buildsByAsc && typeof parsed.buildsByAsc === "object") {
-          Object.keys(merged.buildsByAsc).forEach((key) => {
-            if (Array.isArray(parsed.buildsByAsc[key])) {
-              const rows = parsed.buildsByAsc[key].map(normalizeRow);
-              merged.buildsByAsc[key] = rows.length ? rows : [makeEmptyRow()];
-            }
-          });
-        }
-        return merged;
-      } catch (_err) {
-        return fallback;
-      }
-    }"""
-
-assert old_load_block in fixed_code, "old_load_block not found"
-fixed_code = fixed_code.replace(old_load_block, new_load_block, 1)
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(fixed_code)
-
-print("Total lines in index.html:", len(fixed_code.splitlines()))
-for idx, l in enumerate(fixed_code.splitlines(), 1):
-    if "INITIAL_BUILDS" in l or "STORAGE_KEY" in l:
-        print(f"Line {idx}: {l}")
+</html>
