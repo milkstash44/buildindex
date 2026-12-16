@@ -2398,8 +2398,53 @@
       }, { passive: true });
     }
 
+    async function loadExternalBuildsJson() {
+      try {
+        const res = await fetch("./builds.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== "object" || Array.isArray(data)) return;
+
+        let localOverride = null;
+        try {
+          const rawLocal = localStorage.getItem(STORAGE_KEY);
+          if (rawLocal) localOverride = JSON.parse(rawLocal);
+        } catch (_err) {
+          // Ignore
+        }
+
+        const nextState = getDefaultState();
+        Object.keys(data).forEach((key) => {
+          if (!Object.prototype.hasOwnProperty.call(nextState.buildsByAsc, key)) return;
+          const rawList = data[key];
+          if (!Array.isArray(rawList) || !rawList.length) return;
+          const normalized = rawList.map(normalizeRow);
+          while (normalized.length < INITIAL_ROWS_PER_ASCENDANCY) {
+            normalized.push(makeEmptyRow());
+          }
+          nextState.buildsByAsc[key] = normalized;
+        });
+
+        if (localOverride && localOverride.buildsByAsc && typeof localOverride.buildsByAsc === "object") {
+          Object.keys(localOverride.buildsByAsc).forEach((key) => {
+            if (!Object.prototype.hasOwnProperty.call(nextState.buildsByAsc, key)) return;
+            const localRows = localOverride.buildsByAsc[key];
+            if (Array.isArray(localRows) && localRows.some(isRowFilled)) {
+              const normalized = localRows.map(normalizeRow);
+              nextState.buildsByAsc[key] = normalized;
+            }
+          });
+        }
+
+        appState = nextState;
+      } catch (_err) {
+        // Keep INITIAL_BUILDS / localStorage state when offline or running via file://
+      }
+    }
+
     async function init() {
       bindEvents();
+      await loadExternalBuildsJson();
       renderApp();
       await idbGetAllArt();
 
