@@ -1,4 +1,48 @@
 {
+  "warrior__Titan": [
+    {
+      "name": "Exemple Titan Build",
+      "skill": "Hammer of the Gods",
+      "link1": "https://mobalytics.gg/poe-2/builds/exemple-titan",
+      "link2": ""
+    },
+    {
+      "name": "Aftershock Slam",
+      "skill": "Sunder/Earthshatter",
+      "link1": "",
+      "link2": ""
+    }
+  ],
+  "warrior__Warbringer": [
+    {
+      "name": "Ancestral Warrior Totem",
+      "skill": "AW Totem",
+      "link1": "",
+      "link2": ""
+    }
+  ],
+  "warrior__Smith of Kitava": [
+    {
+      "name": "Living Weapon Strength Stacker",
+      "skill": "Living Weapon",
+      "link1": "",
+      "link2": ""
+    },
+    {
+      "name": "Shield Wall",
+      "skill": "Shield Wall",
+      "link1": "",
+      "link2": ""
+    }
+  ],
+  "monk__Acolyte of Chayula": [
+    {
+      "name": "Impending Doom",
+      "skill": "Elemental Weakness/Doom Blast",
+      "link1": "",
+      "link2": ""
+    }
+  ],
   "witch__Infernalist": [
     {
       "name": "Arc/Comet Manastacker",
@@ -6,21 +50,89 @@
       "link1": "https://mobalytics.gg/poe-2/builds/exemple-infernalist",
       "link2": "https://maxroll.gg/poe2/planner/exemple-infernalist"
     },
-        {
+    {
       "name": "Exemple Infernalist Build",
       "skill": "Fireball",
       "link1": "https://mobalytics.gg/poe-2/builds/exemple-infernalist",
       "link2": "https://maxroll.gg/poe2/planner/exemple-infernalist"
+    },
+    {
+      "name": "EDC",
+      "skill": "Essence Drain/Contagion",
+      "link1": "",
+      "link2": ""
+    },
+    {
+      "name": "Impale Spectre Summoner",
+      "skill": "Bind Spectre",
+      "link1": "",
+      "link2": ""
+    },
+    {
+      "name": "Pure Spectre",
+      "skill": "Bind Spectre",
+      "link1": "",
+      "link2": ""
     }
   ],
-  "warrior__Titan": [
+  "witch__Blood Mage": [
     {
-      "name": "Exemple Titan Build",
-      "skill": "Hammer of the Gods",
-      "link1": "https://mobalytics.gg/poe-2/builds/exemple-titan",
+      "name": "Coiling Bolts",
+      "skill": "Coiling Bolts",
+      "link1": "",
+      "link2": ""
+    },
+    {
+      "name": "Impending Doom",
+      "skill": "Ele Weakness/Doomblast",
+      "link1": "",
+      "link2": ""
+    }
+  ],
+  "ranger__Deadeye": [
+    {
+      "name": "Lightning Arrow Deadeye",
+      "skill": "LA",
+      "link1": "",
+      "link2": ""
+    }
+  ],
+  "ranger__Pathfinder": [
+    {
+      "name": "Poison Blade Vortex",
+      "skill": "Blade Vortex",
+      "link1": "",
+      "link2": ""
+    }
+  ],
+  "mercenary__Witch Hunter": [
+    {
+      "name": "Lightning Crossbow",
+      "skill": "Shockburst Rounds / Stormblast bolts",
+      "link1": "",
+      "link2": ""
+    },
+    {
+      "name": "Permafrost Bolts/Fragmentation Rounds",
+      "skill": "Permafrost Bolts/Fragmentation Rounds",
+      "link1": "",
+      "link2": ""
+    }
+  ],
+  "huntress__Amazon": [
+    {
+      "name": "Lightning Spear",
+      "skill": "Lightning Spear",
+      "link1": "",
+      "link2": ""
+    }
+  ],
+  "shadow__Assassin": [
+    {
+      "name": "Perma Eclipse Shadow",
+      "skill": "Blade of Night / Eclipse",
+      "link1": "",
       "link2": ""
     }
   ]
 }
- 
- 
